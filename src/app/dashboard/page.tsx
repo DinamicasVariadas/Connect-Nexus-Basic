@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
-import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Trophy, Activity, Flame } from 'lucide-react';
+import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Trophy, Activity, Flame, Waves } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const MODULES = [
@@ -21,10 +21,10 @@ const MODULES = [
   },
   { 
     id: 'strat', 
-    name: 'Tática de Jogo Avançada', 
-    description: 'Estratégias de posicionamento e leitura de cenário para dominar a quadra e antecipar o adversário.',
+    name: '40 Dinâmicas de vôlei de areia', 
+    description: 'Domine as areias com 40 dinâmicas exclusivas focadas em técnica, condicionamento e estratégia para o vôlei de praia profissional.',
     imageId: 'module-strategies',
-    icon: <Target className="w-5 h-5" />
+    icon: <Waves className="w-5 h-5" />
   },
   { 
     id: 'impl', 

@@ -9,9 +9,9 @@
     },
     {
       "id": "module-strategies",
-      "description": "Tática de Jogo Avançada",
-      "imageUrl": "https://picsum.photos/seed/volleyball-tactics/600/400",
-      "imageHint": "volleyball court"
+      "description": "40 Dinâmicas de vôlei de areia",
+      "imageUrl": "https://picsum.photos/seed/beach-volleyball/600/400",
+      "imageHint": "beach volleyball sand"
     },
     {
       "id": "module-implementation",
