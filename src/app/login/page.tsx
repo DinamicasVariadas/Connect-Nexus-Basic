@@ -38,8 +38,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-background tactical-line overflow-hidden">
-      {/* Background Particles Layer - Absolute Positioning */}
+    <div className="relative min-h-screen bg-background overflow-hidden">
+      {/* Background Particles Layer */}
       <Particles
         className="absolute inset-0 z-0 pointer-events-none"
         quantity={80}
@@ -52,7 +52,7 @@ export default function LoginPage() {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0" />
 
-      {/* Main Content Layer - Relative Z-10 */}
+      {/* Main Content Layer */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         <div className="w-full max-w-md">
           <div className="mb-10 text-center animate-in slide-in-from-top-8 duration-700">

@@ -73,9 +73,3 @@
 .accent-gradient {
   background: linear-gradient(135deg, #E11D2E 0%, #FF3B3B 100%);
 }
-
-.tactical-line {
-  background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}

@@ -47,7 +47,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-background tactical-line overflow-hidden">
+    <div className="relative min-h-screen bg-background overflow-hidden">
       {/* Background Particles Layer */}
       <Particles
         className="absolute inset-0 z-0 pointer-events-none"

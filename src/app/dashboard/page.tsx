@@ -71,7 +71,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-background tactical-line">
+    <div className="min-h-screen flex bg-background">
       {/* Sidebar Premium */}
       <aside className="hidden md:flex w-24 flex-col items-center py-8 bg-black/60 border-r border-white/5 backdrop-blur-md sticky h-screen top-0 z-40">
         <div className="w-14 h-14 bg-primary rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(225,29,46,0.4)] mb-8">
