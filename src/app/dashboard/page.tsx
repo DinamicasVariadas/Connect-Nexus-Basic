@@ -57,13 +57,13 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/login');
+      router.push('/register');
     }
   }, [user, authLoading, router]);
 
   const handleLogout = async () => {
     setIsExiting(true);
-    // Pequeno delay para mostrar a mensagem de despedida
+    // Pequeno delay para mostrar a mensagem de despedida premium
     setTimeout(async () => {
       await logout();
     }, 2000);
@@ -159,12 +159,10 @@ export default function DashboardPage() {
         </header>
 
         <div className="px-8 md:px-16 max-w-7xl mx-auto w-full pb-16">
-          {/* Mobile AI Suggestion */}
           <div className="lg:hidden mb-8">
             <AiSuggestion completedModules={completedModules} />
           </div>
 
-          {/* Progress Section */}
           <div className="mb-16 relative bg-card/20 p-8 rounded-3xl border border-white/5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
               <div>
@@ -184,7 +182,6 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Modules Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {MODULES.map((module, index) => {
               const placeholder = PlaceHolderImages.find(img => img.id === module.imageId);
