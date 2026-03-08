@@ -1,13 +1,12 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
 import { doc, getDoc, setDoc, updateDoc, arrayUnion } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import { useAuth } from '@/context/auth-context';
+import { useFirestore, useUser } from '@/firebase';
 
 export function useProgress() {
-  const { user } = useAuth();
+  const { user } = useUser();
+  const db = useFirestore();
   const [completedModules, setCompletedModules] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -38,13 +37,13 @@ export function useProgress() {
     };
 
     fetchProgress();
-  }, [user]);
+  }, [user, db]);
 
   const markAsComplete = async (moduleName: string) => {
     if (!user) return;
 
     try {
-      const docRef = doc(db, 'userProgress', user.uid);
+      const docRef = doc(doc(db, 'userProgress', user.uid).firestore, 'userProgress', user.uid);
       await updateDoc(docRef, {
         completedModules: arrayUnion(moduleName)
       });
