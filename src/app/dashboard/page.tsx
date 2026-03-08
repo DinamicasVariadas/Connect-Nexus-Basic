@@ -4,7 +4,7 @@
 import { useAuth } from '@/context/auth-context';
 import { useProgress } from '@/hooks/use-progress';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
@@ -53,12 +53,21 @@ export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
   const { completedModules, markAsComplete, loading: progressLoading } = useProgress();
   const router = useRouter();
+  const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) {
       router.push('/login');
     }
   }, [user, authLoading, router]);
+
+  const handleLogout = async () => {
+    setIsExiting(true);
+    // Pequeno delay para mostrar a mensagem de despedida
+    setTimeout(async () => {
+      await logout();
+    }, 2000);
+  };
 
   if (authLoading || progressLoading || !user) {
     return (
@@ -72,7 +81,25 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
+      {/* Overlay de Despedida "Até Logo" */}
+      {isExiting && (
+        <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500">
+          <div className="flex flex-col items-center gap-6 text-center">
+            <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(225,29,46,0.5)] animate-bounce">
+              <Activity className="text-white w-10 h-10" />
+            </div>
+            <div className="space-y-2">
+              <h2 className="text-5xl font-black font-headline italic uppercase tracking-tighter text-white">Até Logo!</h2>
+              <p className="text-muted-foreground uppercase tracking-[0.3em] text-xs font-bold">Sua performance foi salva com sucesso.</p>
+            </div>
+            <div className="w-12 h-1 bg-primary/20 rounded-full overflow-hidden mt-4">
+              <div className="h-full bg-primary animate-progress-fast" />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Top Premium Navigation Bar */}
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-2 animate-in slide-in-from-top-4 duration-700">
         <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(225,29,46,0.4)] mr-2">
@@ -101,7 +128,7 @@ export default function DashboardPage() {
         <Button 
           variant="ghost" 
           size="icon" 
-          onClick={logout} 
+          onClick={handleLogout} 
           className="w-11 h-11 rounded-xl hover:bg-destructive/10 hover:text-destructive transition-all"
           title="Sair"
         >
