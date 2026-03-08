@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Activity, ShieldCheck } from 'lucide-react';
+import Particles from '@/components/ui/particles';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -38,6 +39,14 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-background tactical-line relative overflow-hidden">
+      <Particles
+        className="absolute inset-0 -z-10"
+        quantity={80}
+        ease={70}
+        size={0.6}
+        color="#E11D2E"
+      />
+      
       {/* Decorative Background Elements */}
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px]" />

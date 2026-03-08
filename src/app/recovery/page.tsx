@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -10,7 +9,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Activity } from 'lucide-react';
+import Particles from '@/components/ui/particles';
 
 export default function RecoveryPage() {
   const [email, setEmail] = useState('');
@@ -40,20 +40,37 @@ export default function RecoveryPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 discord-gradient">
-      <div className="w-full max-w-md">
-        <Card className="glass-morphism border-primary/20 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-background tactical-line relative overflow-hidden">
+      <Particles
+        className="absolute inset-0 -z-10"
+        quantity={80}
+        ease={70}
+        size={0.6}
+        color="#E11D2E"
+      />
+
+      <div className="w-full max-w-md relative z-10">
+        <div className="mb-8 text-center">
+           <div className="inline-flex items-center justify-center w-14 h-14 bg-primary rounded-xl mb-4">
+            <Activity className="text-white w-7 h-7" />
+          </div>
+          <h1 className="text-3xl font-black text-white font-headline tracking-tighter italic uppercase">
+            Recuperação <span className="text-primary">Nexus</span>
+          </h1>
+        </div>
+
+        <Card className="glass-morphism border-white/10 animate-in fade-in slide-in-from-bottom-4 duration-700 rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold flex items-center gap-2">
+            <CardTitle className="text-xl font-black italic uppercase">
               Recuperar Senha
             </CardTitle>
-            <CardDescription>Insira seu e-mail para receber as instruções.</CardDescription>
+            <CardDescription className="font-medium">Insira seu e-mail para receber as instruções táticas.</CardDescription>
           </CardHeader>
           <CardContent>
             {!sent ? (
               <form onSubmit={handleRecovery} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="email">E-mail</Label>
+                  <Label htmlFor="email" className="uppercase text-[10px] font-bold tracking-widest text-muted-foreground">E-mail de Performance</Label>
                   <Input 
                     id="email" 
                     type="email" 
@@ -61,22 +78,22 @@ export default function RecoveryPage() {
                     required 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-background/50 border-white/10"
+                    className="bg-black/40 border-white/5 focus:border-primary/50 h-12 rounded-xl"
                   />
                 </div>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-11" disabled={loading}>
-                  {loading ? "Enviando..." : "Enviar Instruções"}
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-xl font-headline uppercase font-black italic shadow-[0_10px_20px_rgba(225,29,46,0.2)]" disabled={loading}>
+                  {loading ? "Enviando Protocolo..." : "Enviar Instruções"}
                 </Button>
               </form>
             ) : (
-              <div className="text-center py-4 space-y-4">
-                <p className="text-sm text-muted-foreground">Um e-mail de recuperação foi enviado para <b>{email}</b>. Siga as instruções no e-mail.</p>
-                <Button variant="outline" className="w-full" onClick={() => setSent(false)}>Tentar outro e-mail</Button>
+              <div className="text-center py-4 space-y-4 animate-in fade-in zoom-in-95">
+                <p className="text-sm text-muted-foreground">Um e-mail de recuperação foi enviado para <b>{email}</b>. Siga as instruções para retomar seu acesso.</p>
+                <Button variant="outline" className="w-full border-white/10 rounded-xl" onClick={() => setSent(false)}>Tentar outro e-mail</Button>
               </div>
             )}
           </CardContent>
           <CardFooter>
-            <Link href="/login" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1 transition-colors">
+            <Link href="/login" className="text-xs text-muted-foreground hover:text-primary flex items-center gap-1 transition-colors font-bold uppercase tracking-widest">
               <ChevronLeft className="w-4 h-4" /> Voltar para o Login
             </Link>
           </CardFooter>
