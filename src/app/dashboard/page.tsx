@@ -71,34 +71,46 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-background">
-      {/* Sidebar Premium */}
-      <aside className="hidden md:flex w-24 flex-col items-center py-8 bg-black/60 border-r border-white/5 backdrop-blur-md sticky h-screen top-0 z-40">
-        <div className="w-14 h-14 bg-primary rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(225,29,46,0.4)] mb-8">
-          <Activity className="text-white w-8 h-8" />
+    <div className="min-h-screen flex flex-col bg-background">
+      {/* Top Premium Navigation Bar */}
+      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-2 animate-in slide-in-from-top-4 duration-700">
+        <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(225,29,46,0.4)] mr-2">
+          <Activity className="text-white w-6 h-6" />
         </div>
-        <div className="flex-1 space-y-6 w-full flex flex-col items-center">
-          <Button variant="ghost" size="icon" className="w-14 h-14 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
-            <LayoutDashboard className="w-7 h-7 group-hover:scale-110 transition-transform" />
+        
+        <div className="h-8 w-px bg-white/10 mx-2" />
+
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+            <LayoutDashboard className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-14 h-14 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
-            <Target className="w-7 h-7 group-hover:scale-110 transition-transform" />
+          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+            <Target className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-14 h-14 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
-            <UserIcon className="w-7 h-7 group-hover:scale-110 transition-transform" />
+          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+            <UserIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-14 h-14 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
-            <Settings className="w-7 h-7 group-hover:scale-110 transition-transform" />
+          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+            <Settings className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
         </div>
-        <Button variant="ghost" size="icon" onClick={logout} className="w-14 h-14 rounded-xl hover:bg-destructive/10 hover:text-destructive transition-all">
-          <LogOut className="w-7 h-7" />
+
+        <div className="h-8 w-px bg-white/10 mx-2" />
+
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={logout} 
+          className="w-11 h-11 rounded-xl hover:bg-destructive/10 hover:text-destructive transition-all"
+          title="Sair"
+        >
+          <LogOut className="w-5 h-5" />
         </Button>
-      </aside>
+      </nav>
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col min-h-screen overflow-x-hidden">
-        <header className="h-24 flex items-center justify-between px-8 md:px-16 glass-morphism sticky top-0 z-30 border-b border-white/5">
+      <main className="flex-1 flex flex-col min-h-screen pt-24">
+        <header className="h-24 flex items-center justify-between px-8 md:px-16 mb-8">
           <div className="flex flex-col">
             <h2 className="text-3xl font-extrabold font-headline tracking-tighter text-white">Central de Performance</h2>
             <div className="flex items-center gap-2">
@@ -118,22 +130,22 @@ export default function DashboardPage() {
           </div>
         </header>
 
-        <div className="p-8 md:p-16 max-w-7xl mx-auto w-full">
+        <div className="px-8 md:px-16 max-w-7xl mx-auto w-full pb-16">
           {/* Mobile AI Suggestion */}
           <div className="lg:hidden mb-8">
             <AiSuggestion completedModules={completedModules} />
           </div>
 
           {/* Progress Section */}
-          <div className="mb-16 relative">
-            <div className="flex items-end justify-between mb-4">
+          <div className="mb-16 relative bg-card/20 p-8 rounded-3xl border border-white/5">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
               <div>
                 <h3 className="text-5xl font-black font-headline tracking-tighter italic text-white leading-none">Minha Evolução</h3>
                 <p className="text-muted-foreground uppercase tracking-[0.2em] text-xs font-bold mt-2">Nível Pro em Desenvolvimento</p>
               </div>
-              <div className="text-right">
-                <span className="text-4xl font-black font-headline text-primary">{Math.round((completedModules.length / MODULES.length) * 100)}%</span>
-                <p className="text-[10px] text-muted-foreground uppercase font-bold">Concluído</p>
+              <div className="text-left md:text-right">
+                <span className="text-5xl font-black font-headline text-primary">{Math.round((completedModules.length / MODULES.length) * 100)}%</span>
+                <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Protocolos Concluídos</p>
               </div>
             </div>
             <div className="h-3 w-full bg-white/5 rounded-full overflow-hidden border border-white/10 p-0.5">
