@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useAuth } from '@/context/auth-context';
@@ -13,36 +14,36 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 const MODULES = [
   { 
     id: 'intro', 
-    name: 'Fundamentos Elite', 
-    description: 'A base técnica necessária para alcançar a alta performance no esporte.',
+    name: '+70 Dinâmicas de Vôlei', 
+    description: 'O guia definitivo com mais de 70 dinâmicas práticas para transformar seus treinos e elevar o desempenho da sua equipe.',
     imageId: 'module-intro',
     icon: <Zap className="w-5 h-5" />
   },
   { 
     id: 'strat', 
-    name: 'Tática de Jogo', 
-    description: 'Estratégias avançadas e leitura de cenário para dominar seus adversários.',
+    name: 'Tática de Jogo Avançada', 
+    description: 'Estratégias de posicionamento e leitura de cenário para dominar a quadra e antecipar o adversário.',
     imageId: 'module-strategies',
     icon: <Target className="w-5 h-5" />
   },
   { 
     id: 'impl', 
-    name: 'Execução Técnica', 
-    description: 'Treinamento prático focado na precisão e consistência dos movimentos.',
+    name: 'Execução Técnica Elite', 
+    description: 'Treinamento prático focado na precisão biomecânica do saque, manchete e ataque profissional.',
     imageId: 'module-implementation',
     icon: <Activity className="w-5 h-5" />
   },
   { 
     id: 'test', 
-    name: 'Análise de Dados', 
-    description: 'Monitore seu progresso com métricas reais de desempenho e biomecânica.',
+    name: 'Análise de Performance', 
+    description: 'Monitore o progresso técnico com métricas reais de desempenho e análise de scout profissional.',
     imageId: 'module-tests',
     icon: <Flame className="w-5 h-5" />
   },
   { 
     id: 'scale', 
-    name: 'Performance Pro', 
-    description: 'Como elevar seu nível para o profissionalismo e manter a constância.',
+    name: 'Vôlei Pro Experience', 
+    description: 'Como elevar sua mentalidade para o profissionalismo e manter a constância em alto nível.',
     imageId: 'module-scale',
     icon: <Trophy className="w-5 h-5" />
   }
@@ -112,10 +113,10 @@ export default function DashboardPage() {
       <main className="flex-1 flex flex-col min-h-screen pt-24">
         <header className="h-24 flex items-center justify-between px-8 md:px-16 mb-8">
           <div className="flex flex-col">
-            <h2 className="text-3xl font-extrabold font-headline tracking-tighter text-white">Central de Performance</h2>
+            <h2 className="text-3xl font-extrabold font-headline tracking-tighter text-white">Central de Treinamento</h2>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Online: {user.email?.split('@')[0]}</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Atleta: {user.email?.split('@')[0]}</p>
             </div>
           </div>
           <div className="flex items-center gap-6">

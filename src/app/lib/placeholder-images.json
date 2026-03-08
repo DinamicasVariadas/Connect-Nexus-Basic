@@ -3,33 +3,33 @@
   "placeholderImages": [
     {
       "id": "module-intro",
-      "description": "Introduction to ConnectNexus",
-      "imageUrl": "https://picsum.photos/seed/intro/600/400",
-      "imageHint": "technology abstract"
+      "description": "+70 Dinâmicas de Vôlei",
+      "imageUrl": "https://picsum.photos/seed/volleyball-drill/600/400",
+      "imageHint": "volleyball training"
     },
     {
       "id": "module-strategies",
-      "description": "Strategic planning module",
-      "imageUrl": "https://picsum.photos/seed/strat/600/400",
-      "imageHint": "strategy board"
+      "description": "Tática de Jogo Avançada",
+      "imageUrl": "https://picsum.photos/seed/volleyball-tactics/600/400",
+      "imageHint": "volleyball court"
     },
     {
       "id": "module-implementation",
-      "description": "Implementation phase",
-      "imageUrl": "https://picsum.photos/seed/impl/600/400",
-      "imageHint": "coding workspace"
+      "description": "Execução Técnica Elite",
+      "imageUrl": "https://picsum.photos/seed/volleyball-technique/600/400",
+      "imageHint": "athlete spike"
     },
     {
       "id": "module-tests",
-      "description": "Testing and quality assurance",
-      "imageUrl": "https://picsum.photos/seed/test/600/400",
+      "description": "Análise de Performance",
+      "imageUrl": "https://picsum.photos/seed/volleyball-data/600/400",
       "imageHint": "data analysis"
     },
     {
       "id": "module-scale",
-      "description": "Scaling your operation",
-      "imageUrl": "https://picsum.photos/seed/scale/600/400",
-      "imageHint": "growth chart"
+      "description": "Vôlei Pro Experience",
+      "imageUrl": "https://picsum.photos/seed/volleyball-pro/600/400",
+      "imageHint": "volleyball championship"
     }
   ]
 }

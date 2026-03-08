@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent that suggests the next most relevant learning module based on user progress.
@@ -11,11 +12,11 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const ALL_MODULE_NAMES = [
-  'Introduction',
-  'Strategies',
-  'Implementation',
-  'Tests',
-  'Scale',
+  '+70 Dinâmicas de Vôlei',
+  'Tática de Jogo Avançada',
+  'Execução Técnica Elite',
+  'Análise de Performance',
+  'Vôlei Pro Experience',
 ];
 
 const AISuggestNextModuleInputSchema = z.object({
@@ -47,20 +48,20 @@ const prompt = ai.definePrompt({
   name: 'suggestNextModulePrompt',
   input: { schema: AISuggestNextModuleInputSchema },
   output: { schema: AISuggestNextModuleOutputSchema },
-  prompt: `You are an AI assistant designed to suggest the next most relevant learning module to a user.
+  prompt: `You are an AI assistant designed to suggest the next most relevant training module for a volleyball coach or athlete.
 
 Here are all available modules: ${JSON.stringify(ALL_MODULE_NAMES)}
 
 The user has already completed the following modules: {{{completedModuleNames}}}
 
-Based on the completed modules and the logical progression of the available modules, suggest the single most relevant next module for the user to pursue. Do not suggest a module that has already been completed.
+Based on the completed modules and the logical progression of professional volleyball training, suggest the single most relevant next module for the user to pursue. Do not suggest a module that has already been completed.
 
-Provide the suggested module name and a brief reason for your recommendation.
+Provide the suggested module name and a brief reason for your recommendation in Portuguese.
 
 Example Output:
 {
-  "suggestedModuleName": "Strategies",
-  "reason": "Since you have completed the Introduction, the next logical step is to learn about different strategies."
+  "suggestedModuleName": "Tática de Jogo Avançada",
+  "reason": "Como você já dominou as mais de 70 dinâmicas, o próximo passo lógico é aplicar essas habilidades em cenários táticos complexos."
 }`,
 });
 
