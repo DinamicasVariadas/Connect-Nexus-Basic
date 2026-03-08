@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CORE PHILOSOPHY:
+     * This ruleset implements a strict Path-Based Ownership model combined with Global Metadata access.
+     * 
+     * DATA STRUCTURE:
+     * 1. /users/{userId}: Root user profiles identified by Firebase Auth UID.
+     * 2. /modules/{moduleId}: Global learning content accessible to all authenticated users.
+     * 3. /users/{userId}/userModuleProgresses/{id}: User-specific sub-collections for progress tracking.
+     * 
+     * KEY SECURITY DECISIONS:
+     * - Authorization Independence: By nesting progress records under the user's path, we eliminate the 
+     *   need for costly 'get()' calls to verify ownership.
+     * - Relational Integrity: We enforce that 'userId' and 'id' fields within documents match the 
+     *   Firestore path wildcards during creation and remain immutable during updates.
+     * - Prototyping Flexibility: We do not enforce strict schema validation (types or required fields) 
+     *   to allow for rapid data model evolution, focusing only on secure authorization.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the request is made by an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Checks ownership and ensures the document exists for state-changing operations. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for UserProfile documents. Allows users to manage their own profile.
+     * @path /users/{userId}
+     * @allow (create) if auth.uid matches {userId} and data.id matches {userId}.
+     * @deny (read) if trying to view another user's profile.
+     * @principle Self-Creation and Path-Based Ownership.
+     */
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
+      
+      allow create: if isOwner(userId) 
+        && request.resource.data.id == userId;
+      
+      allow update: if isExistingOwner(userId) 
+        && request.resource.data.id == resource.data.id;
+      
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Rules for UserModuleProgress. Nested under users for secure scoping.
+       * @path /users/{userId}/userModuleProgresses/{progressId}
+       * @allow (list) if the user is the owner of the parent path.
+       * @deny (create) if the internal 'userId' field does not match the path owner.
+       * @principle Authorization Independence via hierarchical nesting.
+       */
+      match /userModuleProgresses/{progressId} {
+        allow get, list: if isOwner(userId);
+        
+        allow create: if isOwner(userId) 
+          && request.resource.data.userId == userId;
+        
+        allow update: if isExistingOwner(userId) 
+          && request.resource.data.userId == resource.data.userId;
+        
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+
+    /**
+     * @description Rules for learning Modules. Static content intended for global reading.
+     * @path /modules/{moduleId}
+     * @allow (read) for any authenticated user.
+     * @deny (write) by default as no ownership field is defined in the schema for authors.
+     * @principle Authenticated Read Access with restricted writes.
+     */
+    match /modules/{moduleId} {
+      allow get, list: if isSignedIn();
+      
+      // CRITICAL: Cannot implement owner-only writes. The 'Module' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+  }
+}
