@@ -27,10 +27,13 @@ export const MODULES: ModuleData[] = [
     content: 'Neste módulo, você aprenderá as fundamentações táticas e dinâmicas de grupo que compõem o arsenal de um técnico de elite. Focaremos em exercícios de aquecimento técnico, transição rápida e sistemas defensivos complexos.',
     chapters: [
       { id: 'introducao', title: 'Introdução' },
-      { id: 'passe', title: 'Passe' },
-      { id: 'ataque', title: 'Ataque' },
-      { id: 'defesa', title: 'Defesa' },
-      { id: 'bloqueio', title: 'Bloqueio' },
+      { id: 'aquecimento', title: 'Dinâmicas de Aquecimento' },
+      { id: 'saque', title: 'Dinâmicas de Saque' },
+      { id: 'passe', title: 'Dinâmicas de Recepção/Passe' },
+      { id: 'levantamento', title: 'Dinâmicas de Levantamento' },
+      { id: 'ataque', title: 'Dinâmicas de Ataque' },
+      { id: 'bloqueio', title: 'Dinâmicas de Bloqueio' },
+      { id: 'defesa', title: 'Dinâmicas de Defesa' },
     ]
   },
   { 
