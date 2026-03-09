@@ -85,6 +85,8 @@ export const MODULES: ModuleData[] = [
     description: 'Modelos prontos e validados com aquecimento, parte técnica e jogo final para quadra e areia.',
     imageId: 'module-implementation',
     icon: <Activity className="w-5 h-5" />,
+    videoUrl: 'https://drive.google.com/file/d/1wW4LOK8_BtyhDsQchRHojtVjy9jbWfYI/preview',
+    downloadUrl: 'https://drive.google.com/uc?export=download&id=1wW4LOK8_BtyhDsQchRHojtVjy9jbWfYI',
     content: 'Organize sua semana com eficiência. Este módulo oferece cronogramas completos que equilibram carga física, técnica individual e tática coletiva.',
     chapters: [
       { id: 'estrutura-treino', title: 'Estrutura de um Treino Elite' },
@@ -99,6 +101,8 @@ export const MODULES: ModuleData[] = [
     description: 'Identifique erros comuns e saiba como corrigi-los imediatamente sem perder o ritmo e a fluidez do seu treino.',
     imageId: 'module-tests',
     icon: <Flame className="w-5 h-5" />,
+    videoUrl: 'https://drive.google.com/file/d/1iCbvtHOKt_iXOnHbl-Uyvw69g8A1wxfj/preview',
+    downloadUrl: 'https://drive.google.com/uc?export=download&id=1iCbvtHOKt_iXOnHbl-Uyvw69g8A1wxfj',
     content: 'O olho clínico do técnico é seu maior trunfo. Aprenda a ler os defeitos biomecânicos mais frequentes e aplique correções "on-the-fly".',
     chapters: [
       { id: 'checklist-fundamentos', title: 'Checklist de Fundamentos' },
@@ -113,6 +117,8 @@ export const MODULES: ModuleData[] = [
     description: 'Sequências táticas prontas para treinos de 60 e 90 minutos focadas em máxima eficiência e alta performance.',
     imageId: 'module-scale',
     icon: <Trophy className="w-5 h-5" />,
+    videoUrl: 'https://drive.google.com/file/d/17T3EK1D1N_Vb9NRy6mnf_yi7o_La6LRz/preview',
+    downloadUrl: 'https://drive.google.com/uc?export=download&id=17T3EK1D1N_Vb9NRy6mnf_yi7o_La6LRz',
     content: 'Maximize cada segundo em quadra. Conheça as combinações de exercícios que geram a maior transferência para situações reais de jogo.',
     chapters: [
       { id: 'treinos-60min', title: 'Protocolos de 60 Minutos' },
