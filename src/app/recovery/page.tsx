@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -10,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { ChevronLeft, Activity, MailCheck } from 'lucide-react';
+import { ChevronLeft, Activity, MailCheck, HelpCircle } from 'lucide-react';
 
 export default function RecoveryPage() {
   const [email, setEmail] = useState('');
@@ -96,7 +95,20 @@ export default function RecoveryPage() {
               </div>
             )}
           </CardContent>
-          <CardFooter className="flex justify-center border-t border-white/5 mt-4 pt-6">
+          <CardFooter className="flex flex-col gap-6 border-t border-white/5 mt-4 pt-6 pb-8">
+            <div className="text-center space-y-1.5 px-4">
+              <div className="flex items-center justify-center gap-2 text-muted-foreground/60">
+                <HelpCircle className="w-3 h-3 text-primary/50" />
+                <p className="text-[9px] uppercase font-bold tracking-widest italic">Dúvidas ou dificuldades?</p>
+              </div>
+              <a 
+                href="mailto:dinamicasvariadas@gmail.com" 
+                className="block text-[10px] text-primary hover:text-primary/80 transition-colors font-black italic uppercase tracking-tighter"
+              >
+                dinamicasvariadas@gmail.com
+              </a>
+            </div>
+            
             <Link href="/login" className="text-[10px] text-muted-foreground hover:text-primary flex items-center gap-2 transition-colors font-black uppercase tracking-[0.2em]">
               <ChevronLeft className="w-4 h-4" /> Voltar para o Login
             </Link>
