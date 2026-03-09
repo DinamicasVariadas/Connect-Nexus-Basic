@@ -10,12 +10,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { Activity } from 'lucide-react';
 
 export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isWelcome, setIsWelcome] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -32,20 +34,37 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       await createUserWithEmailAndPassword(auth, email, password);
-      router.push('/dashboard');
+      setIsWelcome(true);
+      setTimeout(() => {
+        router.push('/dashboard');
+      }, 2000);
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Erro no registro",
         description: error.message || "Ocorreu um erro ao criar sua conta.",
       });
-    } finally {
       setLoading(false);
     }
   };
 
   return (
     <div className="relative min-h-screen bg-background flex flex-col items-center justify-center p-6 overflow-hidden">
+      {/* Tela de Boas-vindas (Overlay) */}
+      {isWelcome && (
+        <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500">
+          <div className="flex flex-col items-center gap-6 text-center px-6">
+            <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)] animate-bounce">
+              <Activity className="text-white w-10 h-10" />
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-5xl md:text-6xl font-black font-headline italic uppercase tracking-tighter text-white">Bem-vindo ao Time!</h2>
+              <p className="text-muted-foreground uppercase tracking-[0.3em] text-xs md:text-sm font-bold">Sua jornada rumo à performance pro começa agora.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Luz ambiente sutil */}
       <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
@@ -102,7 +121,7 @@ export default function RegisterPage() {
                 />
               </div>
               <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_20px_rgba(225,29,46,0.3)] transition-all hover:translate-y-[-2px] text-white" disabled={loading}>
-                {loading ? "Criando conta..." : "Registrar Agora"}
+                {loading ? "Sincronizando..." : "Registrar Agora"}
               </Button>
             </form>
           </CardContent>
