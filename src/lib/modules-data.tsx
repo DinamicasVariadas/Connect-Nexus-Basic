@@ -82,7 +82,7 @@ export const MODULES: ModuleData[] = [
   { 
     id: 'impl', 
     name: 'Plano Semanal de Treinos', 
-    description: 'Modelos prontos e validados com aquecimento, parte técnica e jogo final para quadra e areia.',
+    description: 'Modelos prontos com aquecimento, parte técnica e jogo final (Quadra e Areia).',
     imageId: 'module-implementation',
     icon: <Activity className="w-5 h-5" />,
     videoUrl: 'https://drive.google.com/file/d/1wW4LOK8_BtyhDsQchRHojtVjy9jbWfYI/preview',
@@ -100,17 +100,22 @@ export const MODULES: ModuleData[] = [
       { id: 'areia-sem3', title: 'Areia - Semana 3' },
       { id: 'areia-sem4', title: 'Areia - Semana 4' },
       { id: 'areia-sem5', title: 'Areia - Semana 5' },
+    ],
+    testimonials: [
+      { id: 'p1', user: 'Eduardo Lima', role: 'Técnico de Vôlei', content: 'Esse plano semanal ajudou muito a organizar meus treinos. Agora já sei exatamente o que aplicar em cada dia.', rating: 5, date: 'Há 2 dias' },
+      { id: 'p2', user: 'Tatiane Ribeiro', role: 'Atleta Elite', content: 'Gostei porque já vem com aquecimento, parte técnica e jogo final. Facilita muito na hora de planejar.', rating: 5, date: 'Há 4 dias' },
+      { id: 'p3', user: 'Ricardo Fernandes', role: 'Coordenador Esportivo', content: 'Uso toda semana para montar os treinos. Economiza bastante tempo.', rating: 5, date: 'Há 1 semana' }
     ]
   },
   { 
     id: 'test', 
     name: 'Guia de Correções Rápidas', 
-    description: 'Identifique erros comuns e saiba como corrigi-los imediatamente sem perder o ritmo e a fluidez do seu treino.',
+    description: 'Erros comuns e como corrigi-los imediatamente sem perder o ritmo do treino.',
     imageId: 'module-tests',
     icon: <Flame className="w-5 h-5" />,
     videoUrl: 'https://drive.google.com/file/d/1iCbvtHOKt_iXOnHbl-Uyvw69g8A1wxfj/preview',
     downloadUrl: 'https://drive.google.com/uc?export=download&id=1iCbvtHOKt_iXOnHbl-Uyvw69g8A1wxfj',
-    content: 'O olho clínico do técnico é seu maior trunfo. Aprenda a ler os defeitos biomecânicos mais frequentes e aplique correções "on-the-fly".',
+    content: 'O olho clínico do técnico é seu maior trunfo. Aprenda a ler os defeitos biomecânicos mais frequentes e aplique correções imediatas.',
     chapters: [
       { id: 'intro-correcoes', title: 'Introdução' },
       { id: 'corr-passe', title: 'Correções no Passe/Recepção' },
@@ -119,12 +124,17 @@ export const MODULES: ModuleData[] = [
       { id: 'corr-saque', title: 'Correções no Saque' },
       { id: 'corr-bloq', title: 'Correções no Bloqueio' },
       { id: 'corr-defesa', title: 'Correções na Defesa' },
+    ],
+    testimonials: [
+      { id: 'c1', user: 'Felipe Andrade', role: 'Atleta Pro', content: 'Bem útil no treino. Quando vejo um erro, já olho o guia e consigo corrigir na hora.', rating: 5, date: 'Há 1 dia' },
+      { id: 'c2', user: 'Carla Batista', role: 'Técnica de Base', content: 'Gostei porque as correções são diretas e fáceis de explicar para os atletas.', rating: 5, date: 'Há 3 dias' },
+      { id: 'c3', user: 'Rodrigo Nunes', role: 'Preparador Físico', content: 'Ajuda muito durante o treino. Dá para ajustar os erros sem parar toda a atividade.', rating: 5, date: 'Há 5 dias' }
     ]
   },
   { 
     id: 'scale', 
     name: 'Combinações Estratégicas', 
-    description: 'Sequências táticas prontas para treinos de 60 e 90 minutos focadas em máxima eficiência e alta performance.',
+    description: 'Sequências prontas para treinos de 60 e 90 minutos com máxima eficiência.',
     imageId: 'module-scale',
     icon: <Trophy className="w-5 h-5" />,
     videoUrl: 'https://drive.google.com/file/d/17T3EK1D1N_Vb9NRy6mnf_yi7o_La6LRz/preview',
@@ -134,6 +144,11 @@ export const MODULES: ModuleData[] = [
       { id: 'intro-estrategia', title: 'Introdução' },
       { id: 'seq-60min', title: 'SEQUÊNCIAS DE 60 MINUTOS' },
       { id: 'seq-90min', title: 'SEQUÊNCIAS DE 90 MINUTOS' },
+    ],
+    testimonials: [
+      { id: 'e1', user: 'Gustavo Teixeira', role: 'Técnico de Vôlei', content: 'As sequências prontas ajudam muito quando preciso montar treino rápido.', rating: 5, date: 'Há 2 dias' },
+      { id: 'e2', user: 'Aline Martins', role: 'Atleta Pro', content: 'Gostei das combinações de 60 e 90 minutos. Dá para organizar o treino inteiro.', rating: 5, date: 'Há 4 dias' },
+      { id: 'e3', user: 'Paulo Henrique Duarte', role: 'Coordenador Técnico', content: 'Bem prático. Só seguir a sequência e o treino flui muito melhor.', rating: 5, date: 'Há 1 semana' }
     ]
   }
 ];
