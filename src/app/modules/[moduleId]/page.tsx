@@ -13,7 +13,6 @@ import {
   ChevronRight, 
   Star,
   Layers,
-  Circle,
   MessageSquare,
   Send,
   Download
@@ -74,6 +73,7 @@ export default function ModuleDetailPage() {
   const [activeChapterId, setActiveChapterId] = useState<string | null>(null);
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
+  const [hoverRating, setHoverRating] = useState(0);
   const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS);
 
   const module = useMemo(() => MODULES.find(m => m.id === moduleId), [moduleId]);
@@ -282,12 +282,31 @@ export default function ModuleDetailPage() {
                </div>
 
                <div className="glass-morphism p-6 rounded-[24px] border border-white/10 space-y-4">
-                  <div className="flex items-center gap-2">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button key={star} onClick={() => setRating(star)} className="transition-transform hover:scale-110">
-                        <Star className={cn("w-5 h-5", star <= rating ? "text-primary fill-primary" : "text-white/10")} />
-                      </button>
-                    ))}
+                  <div className="flex flex-col gap-2">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Escolha sua nota</span>
+                    <div className="flex items-center gap-2">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button 
+                          key={star} 
+                          onClick={() => setRating(star)} 
+                          onMouseEnter={() => setHoverRating(star)}
+                          onMouseLeave={() => setHoverRating(0)}
+                          className="transition-transform hover:scale-110 p-1"
+                        >
+                          <Star 
+                            className={cn(
+                              "w-6 h-6 transition-all", 
+                              star <= (hoverRating || rating) 
+                                ? "text-primary fill-primary" 
+                                : "text-white/10"
+                            )} 
+                          />
+                        </button>
+                      ))}
+                      <span className="ml-2 text-xs font-bold text-primary uppercase tracking-widest">
+                        {rating} Estrelas
+                      </span>
+                    </div>
                   </div>
                   <Textarea 
                     placeholder="Feedback do protocolo..."
@@ -297,7 +316,7 @@ export default function ModuleDetailPage() {
                   />
                   <Button 
                     onClick={handleSendFeedback}
-                    className="bg-primary hover:bg-primary/90 rounded-full px-8 h-12 font-headline uppercase font-black italic text-sm flex items-center gap-3"
+                    className="bg-primary hover:bg-primary/90 rounded-full px-8 h-12 font-headline uppercase font-black italic text-sm flex items-center gap-3 shadow-[0_4px_20px_rgba(225,29,46,0.3)]"
                   >
                     Enviar Feedback <Send className="w-4 h-4" />
                   </Button>
