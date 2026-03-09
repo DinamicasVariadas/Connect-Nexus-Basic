@@ -8,9 +8,26 @@ import { useEffect, useState, useMemo } from 'react';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
-import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Activity } from 'lucide-react';
+import { 
+  LogOut, 
+  LayoutDashboard, 
+  Settings, 
+  User as UserIcon, 
+  Target, 
+  Activity,
+  Mail
+} from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MODULES } from '@/lib/modules-data';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -20,7 +37,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/register');
+      router.push('/login');
     }
   }, [user, authLoading, router]);
 
@@ -120,11 +137,36 @@ export default function DashboardPage() {
             <div className="hidden lg:block">
               <AiSuggestion completedModules={completedModules} />
             </div>
-            <div className="w-12 h-12 rounded-full border-2 border-primary/30 p-0.5">
-               <div className="w-full h-full rounded-full bg-card flex items-center justify-center text-primary font-bold">
-                  {user.email?.charAt(0).toUpperCase()}
-               </div>
-            </div>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <div className="w-12 h-12 rounded-full border-2 border-primary/30 p-0.5 cursor-pointer hover:border-primary transition-colors group">
+                   <div className="w-full h-full rounded-full bg-card flex items-center justify-center text-primary font-bold group-hover:scale-105 transition-transform">
+                      {user.email?.charAt(0).toUpperCase()}
+                   </div>
+                </div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-64 glass-morphism border-white/10 text-white rounded-2xl p-2" align="end">
+                <DropdownMenuLabel className="flex flex-col gap-1 p-3">
+                  <div className="flex items-center gap-2">
+                    <UserIcon className="w-4 h-4 text-primary" />
+                    <span className="text-xs font-black uppercase tracking-tighter italic">{user?.email?.split('@')[0]}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <Mail className="w-3 h-3" />
+                    <span className="text-[10px] font-medium lowercase truncate">{user?.email}</span>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-white/5" />
+                <DropdownMenuItem 
+                  onClick={handleLogout}
+                  className="flex items-center gap-2 p-3 text-destructive focus:text-destructive focus:bg-destructive/10 rounded-xl cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span className="font-black uppercase italic text-xs tracking-widest">Sair do Sistema</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </header>
 

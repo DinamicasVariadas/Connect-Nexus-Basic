@@ -15,13 +15,24 @@ import {
   Layers,
   MessageSquare,
   Send,
-  Download
+  Download,
+  LogOut,
+  User as UserIcon,
+  Mail
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useEffect, useMemo, useState } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Testimonial {
   id: string;
@@ -62,7 +73,7 @@ const INITIAL_TESTIMONIALS: Testimonial[] = [
 export default function ModuleDetailPage() {
   const { moduleId } = useParams() as { moduleId: string };
   const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, logout } = useAuth();
   const { toast } = useToast();
   const { 
     moduleProgressData, 
@@ -89,7 +100,7 @@ export default function ModuleDetailPage() {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/register');
+      router.push('/login');
     }
     if (module && !activeChapterId && module.chapters.length > 0) {
       setActiveChapterId(module.chapters[0].id);
@@ -128,6 +139,11 @@ export default function ModuleDetailPage() {
       title: "Feedback Enviado",
       description: "Sua avaliação foi adicionada ao mural de performance."
     });
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    router.push('/login');
   };
 
   if (!module) return null;
@@ -171,15 +187,41 @@ export default function ModuleDetailPage() {
         </Button>
         
         <div className="flex items-center gap-4">
-          <div className="flex flex-col items-end hidden sm:flex">
-             <span className="text-[10px] font-black uppercase text-white tracking-widest">{user?.email?.split('@')[0]}</span>
-             <span className="text-[8px] font-bold text-primary uppercase tracking-widest italic">Atleta Elite</span>
-          </div>
-          <Avatar className="w-9 h-9 border border-primary/40">
-            <AvatarFallback className="bg-primary/20 text-primary font-black text-xs">
-              {user?.email?.charAt(0).toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <div className="flex items-center gap-4 cursor-pointer group">
+                <div className="flex flex-col items-end hidden sm:flex">
+                   <span className="text-[10px] font-black uppercase text-white tracking-widest group-hover:text-primary transition-colors">{user?.email?.split('@')[0]}</span>
+                   <span className="text-[8px] font-bold text-primary uppercase tracking-widest italic">Atleta Elite</span>
+                </div>
+                <Avatar className="w-9 h-9 border border-primary/40 group-hover:border-primary transition-colors">
+                  <AvatarFallback className="bg-primary/20 text-primary font-black text-xs">
+                    {user?.email?.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-64 glass-morphism border-white/10 text-white rounded-2xl p-2" align="end">
+              <DropdownMenuLabel className="flex flex-col gap-1 p-3">
+                <div className="flex items-center gap-2">
+                  <UserIcon className="w-4 h-4 text-primary" />
+                  <span className="text-xs font-black uppercase tracking-tighter italic">{user?.email?.split('@')[0]}</span>
+                </div>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Mail className="w-3 h-3" />
+                  <span className="text-[10px] font-medium lowercase truncate">{user?.email}</span>
+                </div>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator className="bg-white/5" />
+              <DropdownMenuItem 
+                onClick={handleLogout}
+                className="flex items-center gap-2 p-3 text-destructive focus:text-destructive focus:bg-destructive/10 rounded-xl cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="font-black uppercase italic text-xs tracking-widest">Sair do Nexus</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </nav>
 
