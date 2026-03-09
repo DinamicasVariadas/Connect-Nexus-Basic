@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -47,20 +48,22 @@ export default function RegisterPage() {
 
   return (
     <div className="relative min-h-screen bg-background overflow-hidden">
-      {/* Background Particles Layer */}
+      {/* Background Particles Layer with movement */}
       <Particles
         className="absolute inset-0 z-0 pointer-events-none"
-        quantity={80}
-        ease={70}
-        size={0.6}
-        color="#FF2D2D"
+        quantity={120}
+        ease={80}
+        size={0.7}
+        color="#E11D2E"
+        vx={0.15}
+        vy={0.15}
       />
 
       {/* Content Layer */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         <div className="w-full max-w-md">
           <div className="mb-10 text-center animate-in slide-in-from-top-4 duration-500">
-            <h1 className="text-5xl font-black text-white font-headline tracking-tighter italic uppercase leading-none">
+            <h1 className="text-5xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
               Connect<span className="text-primary">Nexus</span>
             </h1>
             <p className="text-muted-foreground uppercase tracking-widest text-[10px] font-bold mt-3">Novo Recrutamento</p>

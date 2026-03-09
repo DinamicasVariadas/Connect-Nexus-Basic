@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -39,26 +40,28 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-screen bg-background overflow-hidden">
-      {/* Background Particles Layer */}
+      {/* Background Particles Layer with movement */}
       <Particles
         className="absolute inset-0 z-0 pointer-events-none"
-        quantity={80}
-        ease={70}
-        size={0.6}
-        color="#FF2D2D"
+        quantity={120}
+        ease={80}
+        size={0.7}
+        color="#E11D2E"
+        vx={0.15}
+        vy={0.15}
       />
       
       {/* Content Layer */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         <div className="w-full max-w-md">
           <div className="mb-12 text-center animate-in slide-in-from-top-8 duration-700">
-            <h1 className="text-6xl font-black text-white font-headline tracking-tighter italic uppercase leading-none">
+            <h1 className="text-6xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
               Connect<span className="text-primary">Nexus</span>
             </h1>
             <p className="text-muted-foreground font-bold uppercase tracking-[0.4em] text-[10px] mt-3">Elite Training Platform</p>
           </div>
           
-          <Card className="glass-morphism border-white/10 animate-in fade-in zoom-in-95 duration-700 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+          <Card className="glass-morphism border-white/10 animate-in fade-in zoom-in-95 duration-700 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
             <CardHeader className="space-y-1">
               <CardTitle className="text-2xl font-black italic uppercase tracking-tight text-white">Login de Atleta</CardTitle>
               <CardDescription className="font-medium text-muted-foreground/80">Acesse seus protocolos e métricas de desempenho.</CardDescription>
