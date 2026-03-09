@@ -26,7 +26,7 @@ export const MODULES: ModuleData[] = [
     icon: <Zap className="w-5 h-5" />,
     content: 'Neste módulo, você aprenderá as fundamentações táticas e dinâmicas de grupo que compõem o arsenal de um técnico de elite. Focaremos em exercícios de aquecimento técnico, transição rápida e sistemas defensivos complexos.',
     chapters: [
-      { id: 'saque', title: 'Capítulo 1: Saque' },
+      { id: 'introducao', title: 'Capítulo 1: Introdução' },
       { id: 'passe', title: 'Capítulo 2: Passe' },
       { id: 'ataque', title: 'Capítulo 3: Ataque' },
       { id: 'defesa', title: 'Capítulo 4: Defesa' },
