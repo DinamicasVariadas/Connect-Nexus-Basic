@@ -4,7 +4,7 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/auth-context';
 import { useProgress } from '@/hooks/use-progress';
-import { MODULES } from '@/lib/modules-data';
+import { MODULES, Testimonial } from '@/lib/modules-data';
 import { Button } from '@/components/ui/button';
 import { 
   ChevronLeft, 
@@ -33,42 +33,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-interface Testimonial {
-  id: string;
-  user: string;
-  role: string;
-  content: string;
-  rating: number;
-  date: string;
-}
-
-const INITIAL_TESTIMONIALS: Testimonial[] = [
-  {
-    id: '1',
-    user: 'Marcos Silva',
-    role: 'Atleta Pro',
-    content: 'Material muito bom. Já usei algumas dinâmicas no treino e funcionaram bem.',
-    rating: 5,
-    date: 'Há 1 dia'
-  },
-  {
-    id: '2',
-    user: 'Juliana Ferreira',
-    role: 'Coordenadora Técnica',
-    content: 'Gostei bastante. As dinâmicas deixam o treino mais dinâmico.',
-    rating: 5,
-    date: 'Há 3 dias'
-  },
-  {
-    id: '3',
-    user: 'Lucas Martins',
-    role: 'Técnico de Vôlei',
-    content: 'Simples e direto. Fácil de aplicar na quadra.',
-    rating: 5,
-    date: 'Há 5 dias'
-  }
-];
-
 export default function ModuleDetailPage() {
   const { moduleId } = useParams() as { moduleId: string };
   const router = useRouter();
@@ -84,9 +48,17 @@ export default function ModuleDetailPage() {
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS);
-
+  
   const module = useMemo(() => MODULES.find(m => m.id === moduleId), [moduleId]);
+  
+  // Initialize testimonials from module data or fallback to empty
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+
+  useEffect(() => {
+    if (module) {
+      setTestimonials(module.testimonials || []);
+    }
+  }, [module]);
   
   const progress = useMemo(() => moduleProgressData[moduleId] || { completedChapters: [], status: 'not_started' }, [moduleProgressData, moduleId]);
   

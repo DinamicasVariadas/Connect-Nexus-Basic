@@ -7,6 +7,15 @@ export interface Chapter {
   title: string;
 }
 
+export interface Testimonial {
+  id: string;
+  user: string;
+  role: string;
+  content: string;
+  rating: number;
+  date: string;
+}
+
 export interface ModuleData {
   id: string;
   name: string;
@@ -17,6 +26,7 @@ export interface ModuleData {
   chapters: Chapter[];
   videoUrl?: string;
   downloadUrl?: string;
+  testimonials?: Testimonial[];
 }
 
 export const MODULES: ModuleData[] = [
@@ -38,6 +48,11 @@ export const MODULES: ModuleData[] = [
       { id: 'ataque', title: 'Dinâmicas de Ataque' },
       { id: 'bloqueio', title: 'Dinâmicas de Bloqueio' },
       { id: 'defesa', title: 'Dinâmicas de Defesa' },
+    ],
+    testimonials: [
+      { id: '1', user: 'Marcos Silva', role: 'Atleta Pro', content: 'Material muito bom. Já usei algumas dinâmicas no treino e funcionaram bem.', rating: 5, date: 'Há 1 dia' },
+      { id: '2', user: 'Juliana Ferreira', role: 'Coordenadora Técnica', content: 'Gostei bastante. As dinâmicas deixam o treino mais dinâmico.', rating: 5, date: 'Há 3 dias' },
+      { id: '3', user: 'Lucas Martins', role: 'Técnico de Vôlei', content: 'Simples e direto. Fácil de aplicar na quadra.', rating: 5, date: 'Há 5 dias' }
     ]
   },
   { 
@@ -57,6 +72,11 @@ export const MODULES: ModuleData[] = [
       { id: 'ataque-areia', title: 'Dinâmicas de Ataque' },
       { id: 'defesa-areia', title: 'Dinâmicas de Defesa' },
       { id: 'situacao-jogo-areia', title: 'Dinâmicas de Situação de Jogo' },
+    ],
+    testimonials: [
+      { id: 'v1', user: 'Carlos Mendes', role: 'Atleta de Areia', content: 'Material muito bom. Já apliquei algumas dinâmicas no treino de vôlei de areia e funcionaram bem.', rating: 5, date: 'Há 2 dias' },
+      { id: 'v2', user: 'Patrícia Alves', role: 'Coordenadora de Praia', content: 'Gostei bastante. As atividades são simples e fáceis de aplicar na areia.', rating: 5, date: 'Há 4 dias' },
+      { id: 'v3', user: 'Diego Santos', role: 'Técnico de Duplas', content: 'Bem prático. Abro antes do treino e já tenho dinâmica pronta.', rating: 5, date: 'Há 1 semana' }
     ]
   },
   { 
