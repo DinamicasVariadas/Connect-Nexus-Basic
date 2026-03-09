@@ -146,29 +146,40 @@ export default function ModuleDetailPage() {
       <main className="relative z-10 flex-1 flex flex-col lg:flex-row p-6 md:p-8 gap-8 max-w-[1600px] mx-auto w-full">
         
         <div className="flex-grow flex flex-col gap-8 lg:w-3/4 animate-in fade-in duration-500">
-          <div className="w-full min-h-[400px] rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-card/40 flex flex-col items-center justify-center gap-8 p-12 relative group">
+          {/* Cockpit de Visualização e Download */}
+          <div className="w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-card/40 flex flex-col p-4 relative group">
             <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             
-            <div className="w-24 h-24 bg-primary/10 rounded-3xl flex items-center justify-center border border-primary/20 shadow-[0_0_30px_rgba(225,29,46,0.2)]">
-              <FileDown className="text-primary w-12 h-12" />
+            {/* Visualizador do Conteúdo */}
+            <div className="w-full h-[600px] md:h-[800px] rounded-2xl overflow-hidden border border-white/5 bg-black/60 relative z-10">
+              <iframe 
+                src="https://drive.google.com/file/d/1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid/preview" 
+                width="100%" 
+                height="100%" 
+                className="border-none"
+                allow="autoplay"
+              ></iframe>
             </div>
 
-            <div className="text-center space-y-3">
-              <h2 className="text-4xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolo de Treinamento</h2>
-              <p className="text-muted-foreground uppercase tracking-[0.3em] text-[10px] font-black italic">Material Didático Exclusivo • Formato PDF</p>
-            </div>
+            {/* Seção de Download abaixo do visualizador */}
+            <div className="mt-8 flex flex-col items-center gap-5 pb-4 relative z-10">
+              <div className="text-center space-y-2">
+                <h2 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolo de Treinamento</h2>
+                <p className="text-muted-foreground uppercase tracking-[0.3em] text-[10px] font-black italic">Material Didático Exclusivo • Download PDF</p>
+              </div>
 
-            <a 
-              href="https://drive.google.com/uc?export=download&id=1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid" 
-              target="_blank" 
-              className="no-underline"
-            >
-              <Button 
-                className="bg-primary hover:bg-primary/90 h-16 px-12 rounded-2xl font-headline uppercase font-black italic text-xl shadow-[0_10px_30px_rgba(225,29,46,0.4)] transition-all hover:scale-105 active:scale-95 text-white flex items-center gap-4"
+              <a 
+                href="https://drive.google.com/uc?export=download&id=1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid" 
+                target="_blank" 
+                className="no-underline"
               >
-                <Download className="w-6 h-6" /> Baixar PDF de Elite
-              </Button>
-            </a>
+                <Button 
+                  className="bg-primary hover:bg-primary/90 h-16 px-12 rounded-2xl font-headline uppercase font-black italic text-xl shadow-[0_10px_30px_rgba(225,29,46,0.4)] transition-all hover:scale-105 active:scale-95 text-white flex items-center gap-4"
+                >
+                  <Download className="w-6 h-6" /> Baixar PDF de Elite
+                </Button>
+              </a>
+            </div>
           </div>
 
           <div className="space-y-6">
