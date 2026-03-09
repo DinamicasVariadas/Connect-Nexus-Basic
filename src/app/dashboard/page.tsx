@@ -10,14 +10,11 @@ import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
 import { 
   LogOut, 
-  LayoutDashboard, 
-  Settings, 
-  User as UserIcon, 
-  Target, 
+  Zap, 
+  Gift,
   Activity,
   Mail,
-  Zap,
-  Gift
+  User as UserIcon
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MODULES } from '@/lib/modules-data';
@@ -29,7 +26,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -48,6 +44,13 @@ export default function DashboardPage() {
     setTimeout(async () => {
       await logout();
     }, 1500);
+  };
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   // Performance Optimization: Memoize progress calculations based on chapters
@@ -106,31 +109,35 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-6 animate-in slide-in-from-top-4 duration-700">
-        <div className="flex items-center">
+      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-4 animate-in slide-in-from-top-4 duration-700">
+        <div className="flex items-center mr-2">
           <h1 className="text-xl font-black font-headline italic uppercase tracking-tighter text-white">
             Connect<span className="text-primary">Nexus</span>
           </h1>
         </div>
         
-        <div className="h-6 w-px bg-white/10" />
-
-        <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" title="Central de Treinamento">
-            <LayoutDashboard className="w-5 h-5 group-hover:scale-110 transition-transform" />
+        <div className="flex items-center gap-2">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={() => scrollToSection('elite-modules')}
+            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" 
+            title="Módulos de Elite"
+          >
+            <Zap className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" title="Metas de Performance">
-            <Target className="w-5 h-5 group-hover:scale-110 transition-transform" />
-          </Button>
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" title="Perfil do Atleta">
-            <UserIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
-          </Button>
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" title="Configurações">
-            <Settings className="w-5 h-5 group-hover:scale-110 transition-transform" />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={() => scrollToSection('bonus-content')}
+            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" 
+            title="Conteúdos Bônus"
+          >
+            <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
         </div>
 
-        <div className="h-6 w-px bg-white/10" />
+        <div className="h-6 w-px bg-white/10 mx-2" />
 
         <Button variant="ghost" size="icon" onClick={handleLogout} className="w-10 h-10 rounded-xl hover:bg-destructive/10 hover:text-destructive" title="Sair do Sistema">
           <LogOut className="w-5 h-5" />
@@ -208,7 +215,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Main Modules Section */}
-          <div className="mb-12">
+          <div className="mb-12 scroll-mt-32" id="elite-modules">
             <div className="flex items-center gap-3 mb-8">
               <Zap className="text-primary w-6 h-6" />
               <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Módulos de Elite</h3>
@@ -230,7 +237,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Bonus Section */}
-          <div className="mt-20 pt-12 border-t border-white/5">
+          <div className="mt-20 pt-12 border-t border-white/5 scroll-mt-32" id="bonus-content">
             <div className="flex items-center gap-3 mb-8">
               <Gift className="text-primary w-6 h-6" />
               <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Conteúdos Bônus</h3>
