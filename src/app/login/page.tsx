@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -12,7 +11,6 @@ import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { ShieldCheck } from 'lucide-react';
-import Particles from '@/components/ui/particles';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -39,77 +37,66 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-background overflow-hidden">
-      {/* Background Particles Layer with movement */}
-      <Particles
-        className="absolute inset-0 z-0 pointer-events-none"
-        quantity={120}
-        ease={80}
-        size={0.7}
-        color="#E11D2E"
-        vx={0.15}
-        vy={0.15}
-      />
+    <div className="relative min-h-screen bg-background flex flex-col items-center justify-center p-6 overflow-hidden">
+      {/* Luz ambiente sutil no topo */}
+      <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       
-      {/* Content Layer */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
-        <div className="w-full max-w-md">
-          <div className="mb-12 text-center animate-in slide-in-from-top-8 duration-700">
-            <h1 className="text-6xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
-              Connect<span className="text-primary">Nexus</span>
-            </h1>
-            <p className="text-muted-foreground font-bold uppercase tracking-[0.4em] text-[10px] mt-3">Elite Training Platform</p>
-          </div>
-          
-          <Card className="glass-morphism border-white/10 animate-in fade-in zoom-in-95 duration-700 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
-            <CardHeader className="space-y-1">
-              <CardTitle className="text-2xl font-black italic uppercase tracking-tight text-white">Login de Atleta</CardTitle>
-              <CardDescription className="font-medium text-muted-foreground/80">Acesse seus protocolos e métricas de desempenho.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleLogin} className="space-y-5">
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="uppercase text-[10px] font-bold tracking-widest text-muted-foreground">E-mail de Performance</Label>
-                  <Input 
-                    id="email" 
-                    type="email" 
-                    placeholder="atleta@pro.com" 
-                    required 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="bg-black/60 border-white/5 focus:border-primary/50 h-12 rounded-xl text-white placeholder:text-white/20"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <Label htmlFor="password" className="uppercase text-[10px] font-bold tracking-widest text-muted-foreground">Senha Segura</Label>
-                    <Link href="/recovery" className="text-[10px] text-primary hover:underline font-bold uppercase tracking-wider">Recuperar Acesso</Link>
-                  </div>
-                  <Input 
-                    id="password" 
-                    type="password" 
-                    placeholder="••••••••" 
-                    required 
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="bg-black/60 border-white/5 focus:border-primary/50 h-12 rounded-xl text-white placeholder:text-white/20"
-                  />
-                </div>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_20px_rgba(225,29,46,0.3)] transition-all hover:translate-y-[-2px] text-white" disabled={loading}>
-                  {loading ? "Sincronizando..." : "Acessar Sistema"}
-                </Button>
-              </form>
-            </CardContent>
-            <CardFooter className="flex flex-col gap-4 text-xs text-center border-t border-white/5 mt-4 pt-6">
-              <div className="text-muted-foreground font-bold uppercase tracking-widest flex items-center gap-2 justify-center">
-                <ShieldCheck className="w-3 h-3 text-primary" /> Sistema Protegido v2.4
-              </div>
-              <div className="text-muted-foreground font-medium">
-                Novo no ConnectNexus? <Link href="/register" className="text-primary hover:underline font-black uppercase italic ml-1">Junte-se ao Time</Link>
-              </div>
-            </CardFooter>
-          </Card>
+      <div className="relative z-10 w-full max-w-md">
+        <div className="mb-12 text-center animate-in slide-in-from-top-8 duration-1000">
+          <h1 className="text-6xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
+            Connect<span className="text-primary">Nexus</span>
+          </h1>
+          <p className="text-muted-foreground font-bold uppercase tracking-[0.4em] text-[10px] mt-3">Elite Training Platform</p>
         </div>
+        
+        <Card className="glass-morphism border-white/10 animate-in fade-in zoom-in-95 duration-700 rounded-3xl shadow-[0_20px_80px_rgba(0,0,0,0.8)] overflow-hidden">
+          <CardHeader className="space-y-1">
+            <CardTitle className="text-2xl font-black italic uppercase tracking-tight text-white">Login de Atleta</CardTitle>
+            <CardDescription className="font-medium text-muted-foreground/80">Acesse seus protocolos e métricas de desempenho.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="uppercase text-[10px] font-bold tracking-widest text-muted-foreground">E-mail de Performance</Label>
+                <Input 
+                  id="email" 
+                  type="email" 
+                  placeholder="atleta@pro.com" 
+                  required 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="bg-black/40 border-white/5 focus:border-primary/50 h-12 rounded-xl text-white placeholder:text-white/20"
+                />
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label htmlFor="password" className="uppercase text-[10px] font-bold tracking-widest text-muted-foreground">Senha Segura</Label>
+                  <Link href="/recovery" className="text-[10px] text-primary hover:underline font-bold uppercase tracking-wider">Recuperar Acesso</Link>
+                </div>
+                <Input 
+                  id="password" 
+                  type="password" 
+                  placeholder="••••••••" 
+                  required 
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="bg-black/40 border-white/5 focus:border-primary/50 h-12 rounded-xl text-white placeholder:text-white/20"
+                />
+              </div>
+              <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_20px_rgba(225,29,46,0.3)] transition-all hover:translate-y-[-2px] text-white" disabled={loading}>
+                {loading ? "Sincronizando..." : "Acessar Sistema"}
+              </Button>
+            </form>
+          </CardContent>
+          <CardFooter className="flex flex-col gap-4 text-xs text-center border-t border-white/5 mt-4 pt-6">
+            <div className="text-muted-foreground font-bold uppercase tracking-widest flex items-center gap-2 justify-center">
+              <ShieldCheck className="w-3 h-3 text-primary" /> Sistema Protegido v2.4
+            </div>
+            <div className="text-muted-foreground font-medium">
+              Novo no ConnectNexus? <Link href="/register" className="text-primary hover:underline font-black uppercase italic ml-1">Junte-se ao Time</Link>
+            </div>
+          </CardFooter>
+        </Card>
       </div>
     </div>
   );

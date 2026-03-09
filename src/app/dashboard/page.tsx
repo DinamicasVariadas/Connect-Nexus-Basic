@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useAuth } from '@/context/auth-context';
@@ -10,7 +9,6 @@ import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
 import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Activity, Trophy, Flame, Waves } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import Particles from '@/components/ui/particles';
 
 const MODULES = [
   { 
@@ -82,16 +80,8 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
-      {/* Floating Particles Background */}
-      <Particles
-        className="fixed inset-0 z-0 pointer-events-none"
-        quantity={100}
-        ease={80}
-        size={0.6}
-        color="#E11D2E"
-        vx={0.1}
-        vy={0.1}
-      />
+      {/* Glow ambiente sutil no dashboard */}
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-primary/5 blur-[120px] pointer-events-none z-0" />
 
       {isExiting && (
         <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500">
@@ -110,7 +100,7 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Top Premium Navigation Bar - Centralized with Text Logo Only */}
+      {/* Top Premium Navigation Bar */}
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-6 animate-in slide-in-from-top-4 duration-700">
         <div className="flex items-center">
           <h1 className="text-xl font-black font-headline italic uppercase tracking-tighter text-white">
@@ -174,7 +164,7 @@ export default function DashboardPage() {
             <AiSuggestion completedModules={completedModules} />
           </div>
 
-          <div className="mb-16 relative bg-card/20 p-8 rounded-3xl border border-white/5 backdrop-blur-sm">
+          <div className="mb-16 relative glass-morphism p-8 rounded-3xl border border-white/5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
               <div>
                 <h3 className="text-5xl font-black font-headline tracking-tighter italic text-white leading-none uppercase">Minha Evolução</h3>
