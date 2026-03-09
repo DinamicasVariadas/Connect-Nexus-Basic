@@ -15,7 +15,9 @@ import {
   User as UserIcon, 
   Target, 
   Activity,
-  Mail
+  Mail,
+  Zap,
+  Gift
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MODULES } from '@/lib/modules-data';
@@ -65,6 +67,14 @@ export default function DashboardPage() {
       acc[img.id] = img.imageUrl;
       return acc;
     }, {} as Record<string, string>);
+  }, []);
+
+  // Split modules into Main and Bonus
+  const { mainModules, bonusModules } = useMemo(() => {
+    return {
+      mainModules: MODULES.slice(0, 2),
+      bonusModules: MODULES.slice(2)
+    };
   }, []);
 
   if (authLoading || progressLoading || !user) {
@@ -197,19 +207,47 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {MODULES.map((module, index) => (
-              <div key={module.id} className="animate-in fade-in slide-in-from-bottom-8 duration-700" style={{ animationDelay: `${index * 50}ms` }}>
-                <ModuleCard 
-                  id={module.id}
-                  title={module.name}
-                  description={module.description}
-                  imageUrl={imageMap[module.imageId] || "https://placehold.co/600x400/262323/white?text=Module"}
-                  isCompleted={completedModules.includes(module.id)}
-                  priority={index < 3}
-                />
-              </div>
-            ))}
+          {/* Main Protocols Section */}
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-8">
+              <Zap className="text-primary w-6 h-6" />
+              <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolos de Elite</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {mainModules.map((module, index) => (
+                <div key={module.id} className="animate-in fade-in slide-in-from-bottom-8 duration-700" style={{ animationDelay: `${index * 50}ms` }}>
+                  <ModuleCard 
+                    id={module.id}
+                    title={module.name}
+                    description={module.description}
+                    imageUrl={imageMap[module.imageId] || "https://placehold.co/600x400/262323/white?text=Module"}
+                    isCompleted={completedModules.includes(module.id)}
+                    priority={index < 2}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bonus Section */}
+          <div className="mt-20 pt-12 border-t border-white/5">
+            <div className="flex items-center gap-3 mb-8">
+              <Gift className="text-primary w-6 h-6" />
+              <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Conteúdos Bônus</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {bonusModules.map((module, index) => (
+                <div key={module.id} className="animate-in fade-in slide-in-from-bottom-8 duration-700" style={{ animationDelay: `${(index + 2) * 50}ms` }}>
+                  <ModuleCard 
+                    id={module.id}
+                    title={module.name}
+                    description={module.description}
+                    imageUrl={imageMap[module.imageId] || "https://placehold.co/600x400/262323/white?text=Module"}
+                    isCompleted={completedModules.includes(module.id)}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
