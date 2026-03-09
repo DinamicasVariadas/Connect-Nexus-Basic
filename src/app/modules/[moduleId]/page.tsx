@@ -13,8 +13,7 @@ import {
   Play, 
   Activity, 
   ChevronRight, 
-  Star,
-  Circle
+  Star
 } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -24,12 +23,12 @@ export default function ModuleDetailPage() {
   const { moduleId } = useParams();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  const { completedModules, markAsComplete, loading: progressLoading } = useProgress();
+  const { completedModuleIds, markAsComplete, loading: progressLoading } = useProgress();
 
   const moduleIndex = useMemo(() => MODULES.findIndex(m => m.id === moduleId), [moduleId]);
   const module = MODULES[moduleIndex];
   const placeholder = PlaceHolderImages.find(img => img.id === module?.imageId);
-  const isCompleted = module ? completedModules.includes(module.name) : false;
+  const isCompleted = module ? completedModuleIds.includes(module.id) : false;
 
   const nextModule = MODULES[moduleIndex + 1];
   const prevModule = MODULES[moduleIndex - 1];
@@ -45,7 +44,7 @@ export default function ModuleDetailPage() {
       <div className="min-h-screen flex items-center justify-center bg-background text-white p-6">
         <div className="text-center space-y-4">
           <h1 className="text-4xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolo não encontrado</h1>
-          <Button onClick={() => router.push('/dashboard')} variant="outline" className="rounded-xl border-primary/50 text-primary">Voltar ao Painel</Button>
+          <Button onClick={() => router.push('/dashboard')} variant="outline" className="rounded-xl border-primary/50 text-primary font-headline italic uppercase">Voltar ao Painel</Button>
         </div>
       </div>
     );
@@ -56,20 +55,18 @@ export default function ModuleDetailPage() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <div className="w-16 h-1 bg-primary animate-pulse rounded-full" />
-          <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Carregando Protocolo...</p>
+          <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Sincronizando Nexus...</p>
         </div>
       </div>
     );
   }
 
-  const progressPercent = Math.round((completedModules.length / MODULES.length) * 100);
+  const progressPercent = Math.round((completedModuleIds.length / MODULES.length) * 100);
 
   return (
     <div className="min-h-screen bg-background text-white flex flex-col selection:bg-primary/30 relative">
-      {/* Glow Atmosférico */}
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-primary/5 blur-[160px] pointer-events-none z-0" />
 
-      {/* Header Estilo Stream */}
       <nav className="z-50 px-8 py-6 flex items-center justify-between border-b border-white/5 bg-black/40 backdrop-blur-md">
         <div className="flex items-center gap-6">
           <Button 
@@ -83,8 +80,8 @@ export default function ModuleDetailPage() {
         
         <div className="flex items-center gap-4">
           <div className="flex flex-col items-end hidden sm:flex">
-             <span className="text-[10px] font-black uppercase text-white tracking-widest">{user?.email}</span>
-             <span className="text-[8px] font-bold text-primary uppercase tracking-widest">Atleta Pro</span>
+             <span className="text-[10px] font-black uppercase text-white tracking-widest">{user?.email?.split('@')[0]}</span>
+             <span className="text-[8px] font-bold text-primary uppercase tracking-widest italic">Performance Elite</span>
           </div>
           <div className="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-black">
              {user?.email?.charAt(0).toUpperCase()}
@@ -94,29 +91,26 @@ export default function ModuleDetailPage() {
 
       <main className="relative z-10 flex-1 flex flex-col lg:flex-row p-6 md:p-10 gap-10 max-w-[1600px] mx-auto w-full">
         
-        {/* Lado Esquerdo: Player e Conteúdo */}
         <div className="flex-grow flex flex-col gap-8 lg:w-3/4 animate-in fade-in slide-in-from-bottom-4 duration-700">
           
-          {/* Área de Mídia */}
-          <div className="relative aspect-video w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl group cursor-pointer">
+          <div className="relative aspect-video w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl group cursor-pointer bg-black/40">
             <Image 
               src={placeholder?.imageUrl || "https://placehold.co/1200x800/262323/white?text=Training"} 
               alt={module.name} 
               fill 
-              className="object-cover transition-transform duration-1000 group-hover:scale-105"
+              className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80"
               priority
             />
-            <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                <div className="flex flex-col items-center gap-4 text-center">
                  <div className="w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)] group-hover:scale-110 transition-transform">
                    <Play className="w-10 h-10 fill-white ml-2" />
                  </div>
-                 <h2 className="text-4xl font-black font-headline italic uppercase tracking-tighter drop-shadow-lg">Assistir Aula</h2>
+                 <h2 className="text-4xl font-black font-headline italic uppercase tracking-tighter drop-shadow-lg text-white">Assistir Aula</h2>
                </div>
             </div>
           </div>
 
-          {/* Info e Descrição */}
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-center gap-5">
@@ -137,10 +131,9 @@ export default function ModuleDetailPage() {
                {module.content}
             </div>
 
-            {/* Ações Inferiores */}
             <div className="pt-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/5">
               <Button 
-                onClick={() => markAsComplete(module.name)}
+                onClick={() => markAsComplete(module.id)}
                 disabled={isCompleted}
                 className={cn(
                   "h-14 px-10 rounded-2xl font-headline uppercase font-black italic text-lg transition-all duration-500",
@@ -178,37 +171,36 @@ export default function ModuleDetailPage() {
           </div>
         </div>
 
-        {/* Lado Direito: Timeline de Aulas */}
-        <div className="lg:w-1/4 animate-in fade-in slide-in-from-right-4 duration-700">
-           <div className="glass-morphism p-8 rounded-[32px] border border-white/5 sticky top-10 flex flex-col gap-8 h-fit">
-              <div className="flex items-center gap-4">
-                 <div className="relative w-14 h-14 rounded-full border-2 border-primary/20 flex items-center justify-center font-headline font-black text-primary">
-                    <span className="text-sm">{progressPercent}%</span>
+        <div className="lg:w-[350px] shrink-0 animate-in fade-in slide-in-from-right-4 duration-700">
+           <div className="glass-morphism p-8 rounded-[40px] border border-white/5 sticky top-10 flex flex-col gap-10">
+              <div className="flex items-center gap-5">
+                 <div className="relative w-16 h-16 rounded-full border-2 border-white/5 flex items-center justify-center font-headline font-black">
+                    <span className="text-xl text-primary drop-shadow-[0_0_8px_rgba(225,29,46,0.6)]">{progressPercent}%</span>
                     <svg className="absolute inset-0 w-full h-full -rotate-90">
                       <circle 
-                        cx="28" cy="28" r="26" 
+                        cx="32" cy="32" r="30" 
                         fill="transparent" 
                         stroke="currentColor" 
-                        strokeWidth="2" 
+                        strokeWidth="3" 
                         className="text-primary"
-                        strokeDasharray={163.36}
-                        strokeDashoffset={163.36 - (163.36 * progressPercent) / 100}
+                        strokeDasharray={188.4}
+                        strokeDashoffset={188.4 - (188.4 * progressPercent) / 100}
+                        strokeLinecap="round"
                       />
                     </svg>
                  </div>
                  <div>
-                    <h3 className="text-xs font-black uppercase tracking-[0.2em] text-white">Cronograma</h3>
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold">ConnectNexus Academy</p>
+                    <h3 className="text-sm font-black uppercase tracking-[0.1em] text-white leading-none">Cronograma</h3>
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-[0.05em] mt-1">ConnectNexus Academy</p>
                  </div>
               </div>
 
-              <div className="relative flex flex-col gap-6">
-                {/* Linha vertical da timeline */}
-                <div className="absolute left-[13px] top-2 bottom-2 w-px bg-white/10" />
+              <div className="relative flex flex-col gap-8 pb-4">
+                <div className="absolute left-[13px] top-4 bottom-4 w-[2px] bg-white/5" />
 
-                {MODULES.map((m, idx) => {
+                {MODULES.map((m) => {
                   const isCurrent = m.id === moduleId;
-                  const isMCompleted = completedModules.includes(m.name);
+                  const isMCompleted = completedModuleIds.includes(m.id);
                   
                   return (
                     <div 
@@ -216,42 +208,49 @@ export default function ModuleDetailPage() {
                       onClick={() => router.push(`/modules/${m.id}`)}
                       className={cn(
                         "relative flex items-center justify-between gap-4 group cursor-pointer transition-all",
-                        isCurrent ? "scale-[1.02]" : "hover:translate-x-1"
+                        isCurrent && "scale-[1.05]"
                       )}
                     >
-                      <div className="flex items-center gap-4 flex-grow min-w-0">
+                      <div className="flex items-center gap-5 flex-grow min-w-0">
                         <div className={cn(
                           "relative z-10 w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-500",
-                          isMCompleted ? "bg-primary border-primary" : (isCurrent ? "bg-background border-primary shadow-[0_0_15px_rgba(225,29,46,0.6)]" : "bg-background border-white/20")
+                          isMCompleted 
+                            ? "bg-primary border-primary shadow-[0_0_10px_rgba(225,29,46,0.5)]" 
+                            : (isCurrent 
+                                ? "bg-background border-primary shadow-[0_0_20px_rgba(225,29,46,0.8)]" 
+                                : "bg-black/60 border-white/10 group-hover:border-white/30")
                         )}>
                            {isMCompleted ? (
                              <CheckCircle2 className="w-4 h-4 text-white" />
                            ) : (
-                             <div className={cn("w-1.5 h-1.5 rounded-full", isCurrent ? "bg-primary animate-pulse" : "bg-white/20")} />
+                             <div className={cn("w-2 h-2 rounded-full", isCurrent ? "bg-primary animate-pulse shadow-[0_0_10px_#E11D2E]" : "bg-white/20")} />
                            )}
                         </div>
                         <span className={cn(
-                          "text-[11px] font-black uppercase italic tracking-tighter truncate leading-tight transition-colors",
-                          isCurrent ? "text-primary" : "text-white/60 group-hover:text-white"
+                          "text-[12px] font-black uppercase italic tracking-tighter truncate leading-tight transition-all duration-300",
+                          isCurrent ? "text-primary translate-x-1" : "text-white/40 group-hover:text-white/80"
                         )}>
                           {m.name}
                         </span>
                       </div>
-                      <div className="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-white/20 group-hover:text-primary transition-colors">
-                         <ChevronRight className="w-3 h-3" />
+                      <div className={cn(
+                        "w-7 h-7 rounded-xl flex items-center justify-center transition-all",
+                        isCurrent ? "bg-primary/10 text-primary" : "bg-white/5 text-white/10 group-hover:bg-white/10"
+                      )}>
+                         <ChevronRight className="w-4 h-4" />
                       </div>
                     </div>
                   );
                 })}
               </div>
 
-              <div className="mt-4 p-5 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-4">
-                 <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                    <CheckCircle2 className="w-5 h-5 text-primary" />
+              <div className="p-6 rounded-3xl bg-primary/5 border border-primary/10 flex items-center gap-4 group hover:bg-primary/10 transition-colors">
+                 <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center">
+                    <Activity className="w-6 h-6 text-primary" />
                  </div>
                  <div>
-                    <p className="text-[10px] font-black uppercase text-white tracking-widest">Conclusão</p>
-                    <p className="text-[8px] font-bold text-muted-foreground uppercase">Validar Certificação</p>
+                    <p className="text-[11px] font-black uppercase text-white italic">Status Geral</p>
+                    <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{progressPercent === 100 ? 'Protocolo Concluído' : 'Em Evolução'}</p>
                  </div>
               </div>
            </div>

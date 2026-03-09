@@ -1,57 +1,72 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
-import { doc, getDoc, setDoc, updateDoc, arrayUnion } from 'firebase/firestore';
-import { useFirestore, useUser } from '@/firebase';
+import { 
+  collection, 
+  onSnapshot, 
+  setDoc, 
+  doc, 
+  query, 
+  where, 
+  serverTimestamp 
+} from 'firebase/firestore';
+import { useFirestore, useUser, useMemoFirebase } from '@/firebase';
 
 export function useProgress() {
   const { user } = useUser();
   const db = useFirestore();
-  const [completedModules, setCompletedModules] = useState<string[]>([]);
+  const [completedModuleIds, setCompletedModuleIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Memoize the collection query to follow backend.json: /users/{userId}/userModuleProgresses
+  const progressQuery = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return collection(db, 'users', user.uid, 'userModuleProgresses');
+  }, [db, user]);
+
   useEffect(() => {
-    if (!user) {
-      setCompletedModules([]);
+    if (!progressQuery) {
+      setCompletedModuleIds([]);
       setLoading(false);
       return;
     }
 
-    const fetchProgress = async () => {
-      try {
-        const docRef = doc(db, 'userProgress', user.uid);
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists()) {
-          setCompletedModules(docSnap.data().completedModules || []);
-        } else {
-          // Initialize progress document if it doesn't exist
-          await setDoc(docRef, { completedModules: [] });
-          setCompletedModules([]);
-        }
-      } catch (error) {
+    setLoading(true);
+    const unsubscribe = onSnapshot(
+      progressQuery,
+      (snapshot) => {
+        const completed = snapshot.docs
+          .filter(d => d.data().status === 'completed')
+          .map(d => d.data().moduleId);
+        setCompletedModuleIds(completed);
+        setLoading(false);
+      },
+      (error) => {
         console.error("Error fetching progress:", error);
-      } finally {
         setLoading(false);
       }
-    };
+    );
 
-    fetchProgress();
-  }, [user, db]);
+    return () => unsubscribe();
+  }, [progressQuery]);
 
-  const markAsComplete = async (moduleName: string) => {
-    if (!user) return;
+  const markAsComplete = async (moduleId: string) => {
+    if (!user || !db) return;
 
-    try {
-      const docRef = doc(doc(db, 'userProgress', user.uid).firestore, 'userProgress', user.uid);
-      await updateDoc(docRef, {
-        completedModules: arrayUnion(moduleName)
-      });
-      setCompletedModules(prev => [...new Set([...prev, moduleName])]);
-    } catch (error) {
-      console.error("Error updating progress:", error);
-    }
+    // The document ID for the progress could be the moduleId itself to avoid duplicates
+    const progressDocRef = doc(db, 'users', user.uid, 'userModuleProgresses', moduleId);
+    
+    // Non-blocking update using setDoc
+    setDoc(progressDocRef, {
+      id: moduleId,
+      userId: user.uid,
+      moduleId: moduleId,
+      status: 'completed',
+      completedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
   };
 
-  return { completedModules, markAsComplete, loading };
+  return { completedModuleIds, markAsComplete, loading };
 }
