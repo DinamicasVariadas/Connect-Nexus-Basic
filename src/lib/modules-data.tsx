@@ -89,10 +89,17 @@ export const MODULES: ModuleData[] = [
     downloadUrl: 'https://drive.google.com/uc?export=download&id=1wW4LOK8_BtyhDsQchRHojtVjy9jbWfYI',
     content: 'Organize sua semana com eficiência. Este módulo oferece cronogramas completos que equilibram carga física, técnica individual e tática coletiva.',
     chapters: [
-      { id: 'estrutura-treino', title: 'Estrutura de um Treino Elite' },
-      { id: 'planos-quadra', title: 'Planos Prontos: Vôlei de Quadra' },
-      { id: 'planos-areia', title: 'Planos Prontos: Vôlei de Areia' },
-      { id: 'periodizacao', title: 'Periodização e Carga de Trabalho' },
+      { id: 'intro-plano', title: 'Introdução' },
+      { id: 'quadra-sem1', title: 'Quadra - Semana 1' },
+      { id: 'quadra-sem2', title: 'Quadra - Semana 2' },
+      { id: 'quadra-sem3', title: 'Quadra - Semana 3' },
+      { id: 'quadra-sem4', title: 'Quadra - Semana 4' },
+      { id: 'quadra-sem5', title: 'Quadra - Semana 5' },
+      { id: 'areia-sem1', title: 'Areia - Semana 1' },
+      { id: 'areia-sem2', title: 'Areia - Semana 2' },
+      { id: 'areia-sem3', title: 'Areia - Semana 3' },
+      { id: 'areia-sem4', title: 'Areia - Semana 4' },
+      { id: 'areia-sem5', title: 'Areia - Semana 5' },
     ]
   },
   { 
@@ -105,10 +112,13 @@ export const MODULES: ModuleData[] = [
     downloadUrl: 'https://drive.google.com/uc?export=download&id=1iCbvtHOKt_iXOnHbl-Uyvw69g8A1wxfj',
     content: 'O olho clínico do técnico é seu maior trunfo. Aprenda a ler os defeitos biomecânicos mais frequentes e aplique correções "on-the-fly".',
     chapters: [
-      { id: 'checklist-fundamentos', title: 'Checklist de Fundamentos' },
-      { id: 'correcao-saque-ataque', title: 'Correções: Saque e Ataque' },
-      { id: 'ajuste-defesa-passe', title: 'Ajustes: Defesa e Passe' },
-      { id: 'comunicacao-tecnica', title: 'Comunicação e Feedback Imediato' },
+      { id: 'intro-correcoes', title: 'Introdução' },
+      { id: 'corr-passe', title: 'Correções no Passe/Recepção' },
+      { id: 'corr-levant', title: 'Correções no Levantamento' },
+      { id: 'corr-ataque', title: 'Correções no Ataque' },
+      { id: 'corr-saque', title: 'Correções no Saque' },
+      { id: 'corr-bloq', title: 'Correções no Bloqueio' },
+      { id: 'corr-defesa', title: 'Correções na Defesa' },
     ]
   },
   { 
@@ -121,10 +131,9 @@ export const MODULES: ModuleData[] = [
     downloadUrl: 'https://drive.google.com/uc?export=download&id=17T3EK1D1N_Vb9NRy6mnf_yi7o_La6LRz',
     content: 'Maximize cada segundo em quadra. Conheça as combinações de exercícios que geram a maior transferência para situações reais de jogo.',
     chapters: [
-      { id: 'treinos-60min', title: 'Protocolos de 60 Minutos' },
-      { id: 'treinos-90min', title: 'Protocolos de 90 Minutos' },
-      { id: 'transicao-ataque', title: 'Estratégias de Transição' },
-      { id: 'simulacao-pressao', title: 'Simulações de Alta Pressão' },
+      { id: 'intro-estrategia', title: 'Introdução' },
+      { id: 'seq-60min', title: 'SEQUÊNCIAS DE 60 MINUTOS' },
+      { id: 'seq-90min', title: 'SEQUÊNCIAS DE 90 MINUTOS' },
     ]
   }
 ];
