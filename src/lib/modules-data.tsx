@@ -46,8 +46,9 @@ export const MODULES: ModuleData[] = [
     chapters: [
       { id: 'fundamentos-areia', title: 'Fundamentos na Areia' },
       { id: 'movimentacao', title: 'Movimentação em Duplas' },
-      { id: 'estrategia-vento', title: 'Estratégias de Vento' },
-      { id: 'finalizacao', title: 'Finalização Pro' },
+      { id: 'leitura-vento', title: 'Estratégias de Leitura de Vento' },
+      { id: 'ataque-areia', title: 'Técnicas de Ataque na Areia Profunda' },
+      { id: 'defesa-areia', title: 'Sistemas Defensivos 2x2' },
     ]
   },
   { 
@@ -58,9 +59,10 @@ export const MODULES: ModuleData[] = [
     icon: <Activity className="w-5 h-5" />,
     content: 'A perfeição está nos detalhes. Analisaremos frame a frame a biomecânica do saque viagem e a angulação ideal da manchete para recepções de alta velocidade.',
     chapters: [
-      { id: 'biomecanica', title: 'Análise Biomecânica' },
-      { id: 'explosao', title: 'Treino de Explosão' },
-      { id: 'precisao', title: 'Precisão de Impacto' },
+      { id: 'biomecanica-saque', title: 'Biomecânica do Saque Viagem' },
+      { id: 'explosao-ataque', title: 'Treino de Explosão e Salto' },
+      { id: 'precisao-manchete', title: 'Precisão de Impacto na Manchete' },
+      { id: 'controle-bola', title: 'Controle de Bola em Alta Velocidade' },
     ]
   },
   { 
@@ -71,9 +73,10 @@ export const MODULES: ModuleData[] = [
     icon: <Flame className="w-5 h-5" />,
     content: 'Aprenda a ler as estatísticas de scout como um profissional. Identifique padrões de jogo adversários e otimize a distribuição de levantamento da sua equipe.',
     chapters: [
-      { id: 'coleta-dados', title: 'Coleta de Dados' },
-      { id: 'leitura-scout', title: 'Leitura de Scout' },
-      { id: 'ajuste-tatico', title: 'Ajuste Tático' },
+      { id: 'coleta-dados', title: 'Coleta de Dados e Scout' },
+      { id: 'interpretacao-scout', title: 'Como Interpretar o Scout de Jogo' },
+      { id: 'ajuste-tatico-dados', title: 'Ajuste Tático Baseado em Números' },
+      { id: 'video-analise', title: 'Análise de Vídeo e Performance' },
     ]
   },
   { 
@@ -84,9 +87,10 @@ export const MODULES: ModuleData[] = [
     icon: <Trophy className="w-5 h-5" />,
     content: 'O jogo mental é 90% do sucesso no alto rendimento. Desenvolva resiliência sob pressão e estratégias de recuperação psicológica entre sets.',
     chapters: [
-      { id: 'mindset', title: 'Mindset de Elite' },
-      { id: 'resiliencia', title: 'Resiliência em Jogo' },
-      { id: 'lideranca', title: 'Liderança e Equipe' },
+      { id: 'mindset-elite', title: 'Mindset de Atleta de Elite' },
+      { id: 'resiliencia-em-jogo', title: 'Gestão de Crise e Resiliência' },
+      { id: 'lideranca-capitao', title: 'Liderança e Gestão de Equipe' },
+      { id: 'preparacao-pos-jogo', title: 'Preparação Invisível e Recuperação' },
     ]
   }
 ];

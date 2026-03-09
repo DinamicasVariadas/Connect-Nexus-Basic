@@ -36,7 +36,7 @@ const INITIAL_TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
     user: 'Marcos Silva',
-    role: 'Técnico de Vôlei',
+    role: 'Atleta Pro',
     content: 'Material muito bom. Já usei algumas dinâmicas no treino e funcionaram bem.',
     rating: 5,
     date: 'Há 1 dia'
@@ -52,7 +52,7 @@ const INITIAL_TESTIMONIALS: Testimonial[] = [
   {
     id: '3',
     user: 'Lucas Martins',
-    role: 'Atleta Pro',
+    role: 'Técnico de Vôlei',
     content: 'Simples e direto. Fácil de aplicar na quadra.',
     rating: 5,
     date: 'Há 5 dias'
@@ -354,7 +354,7 @@ export default function ModuleDetailPage() {
                       <circle cx="24" cy="24" r="22" fill="transparent" stroke="currentColor" strokeWidth="2" className="text-primary" strokeDasharray={138.2} strokeDashoffset={138.2 - (138.2 * progressPercent) / 100} />
                     </svg>
                  </div>
-                 <h3 className="text-xs font-black uppercase tracking-[0.1em] text-white">Conteúdos do Módulo</h3>
+                 <h3 className="text-xs font-black uppercase tracking-[0.1em] text-white">CONTEÚDOS DO MÓDULO</h3>
               </div>
 
               <div className="flex flex-col gap-6">
