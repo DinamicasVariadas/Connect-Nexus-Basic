@@ -354,7 +354,7 @@ export default function ModuleDetailPage() {
                       <circle cx="24" cy="24" r="22" fill="transparent" stroke="currentColor" strokeWidth="2" className="text-primary" strokeDasharray={138.2} strokeDashoffset={138.2 - (138.2 * progressPercent) / 100} />
                     </svg>
                  </div>
-                 <h3 className="text-xs font-black uppercase tracking-[0.1em] text-white">Cronograma</h3>
+                 <h3 className="text-xs font-black uppercase tracking-[0.1em] text-white">Conteúdos do Módulo</h3>
               </div>
 
               <div className="flex flex-col gap-6">
