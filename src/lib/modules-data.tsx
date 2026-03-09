@@ -48,13 +48,15 @@ export const MODULES: ModuleData[] = [
     icon: <Waves className="w-5 h-5" />,
     videoUrl: 'https://drive.google.com/file/d/1NpoKTnCdGXp_5hwlSLvJRC7Fryvr9Bit/preview',
     downloadUrl: 'https://drive.google.com/uc?export=download&id=1NpoKTnCdGXp_5hwlSLvJRC7Fryvr9Bit',
-    content: 'O vôlei de praia exige uma biomecânica específica. Aqui exploramos o controle de vento, a leitura de areia profunda e as 40 variações de ataque e defesa exclusivas para duplas.',
+    content: 'O vôlei de praia exige uma biomecânica específica. Aqui exploramos as 40 variações de ataque e defesa exclusivas para duplas na areia.',
     chapters: [
-      { id: 'fundamentos-areia', title: 'Fundamentos na Areia' },
-      { id: 'movimentacao', title: 'Movimentação em Duplas' },
-      { id: 'leitura-vento', title: 'Estratégias de Leitura de Vento' },
-      { id: 'ataque-areia', title: 'Técnicas de Ataque na Areia Profunda' },
-      { id: 'defesa-areia', title: 'Sistemas Defensivos 2x2' },
+      { id: 'introducao-areia', title: 'Introdução' },
+      { id: 'aquecimento-areia', title: 'Dinâmicas de Aquecimento' },
+      { id: 'passe-areia', title: 'Dinâmicas de Recepção/Passe' },
+      { id: 'levantamento-areia', title: 'Dinâmicas de Levantamento' },
+      { id: 'ataque-areia', title: 'Dinâmicas de Ataque' },
+      { id: 'defesa-areia', title: 'Dinâmicas de Defesa' },
+      { id: 'situacao-jogo-areia', title: 'Dinâmicas de Situação de Jogo' },
     ]
   },
   { 
