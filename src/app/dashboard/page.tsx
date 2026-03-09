@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
-import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Trophy, Activity, Flame, Waves } from 'lucide-react';
+import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Activity, Trophy, Flame, Waves } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const MODULES = [
@@ -63,7 +63,6 @@ export default function DashboardPage() {
 
   const handleLogout = async () => {
     setIsExiting(true);
-    // Pequeno delay para mostrar a mensagem de despedida premium
     setTimeout(async () => {
       await logout();
     }, 2000);
@@ -82,7 +81,6 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
-      {/* Overlay de Despedida "Até Logo" */}
       {isExiting && (
         <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500">
           <div className="flex flex-col items-center gap-6 text-center">
@@ -100,47 +98,48 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Top Premium Navigation Bar */}
-      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-2 animate-in slide-in-from-top-4 duration-700">
-        <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(225,29,46,0.4)] mr-2">
-          <Activity className="text-white w-6 h-6" />
+      {/* Top Premium Navigation Bar - Centralized with Text Logo Only */}
+      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-6 animate-in slide-in-from-top-4 duration-700">
+        <div className="flex items-center">
+          <h1 className="text-xl font-black font-headline italic uppercase tracking-tighter text-white">
+            Connect<span className="text-primary">Nexus</span>
+          </h1>
         </div>
         
-        <div className="h-8 w-px bg-white/10 mx-2" />
+        <div className="h-6 w-px bg-white/10" />
 
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
             <LayoutDashboard className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
             <Target className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
             <UserIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-11 h-11 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
             <Settings className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
         </div>
 
-        <div className="h-8 w-px bg-white/10 mx-2" />
+        <div className="h-6 w-px bg-white/10" />
 
         <Button 
           variant="ghost" 
           size="icon" 
           onClick={handleLogout} 
-          className="w-11 h-11 rounded-xl hover:bg-destructive/10 hover:text-destructive transition-all"
+          className="w-10 h-10 rounded-xl hover:bg-destructive/10 hover:text-destructive transition-all"
           title="Sair"
         >
           <LogOut className="w-5 h-5" />
         </Button>
       </nav>
 
-      {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-h-screen pt-24">
         <header className="h-24 flex items-center justify-between px-8 md:px-16 mb-8">
           <div className="flex flex-col">
-            <h2 className="text-3xl font-extrabold font-headline tracking-tighter text-white">Central de Treinamento</h2>
+            <h2 className="text-3xl font-extrabold font-headline tracking-tighter text-white uppercase italic">Central de Treinamento</h2>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
               <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Atleta: {user.email?.split('@')[0]}</p>
@@ -166,7 +165,7 @@ export default function DashboardPage() {
           <div className="mb-16 relative bg-card/20 p-8 rounded-3xl border border-white/5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
               <div>
-                <h3 className="text-5xl font-black font-headline tracking-tighter italic text-white leading-none">Minha Evolução</h3>
+                <h3 className="text-5xl font-black font-headline tracking-tighter italic text-white leading-none uppercase">Minha Evolução</h3>
                 <p className="text-muted-foreground uppercase tracking-[0.2em] text-xs font-bold mt-2">Nível Pro em Desenvolvimento</p>
               </div>
               <div className="text-left md:text-right">
@@ -182,7 +181,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {MODULES.map((module, index) => {
               const placeholder = PlaceHolderImages.find(img => img.id === module.imageId);
               return (
