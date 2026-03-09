@@ -32,8 +32,11 @@ export default function ModuleDetailPage() {
   const placeholder = PlaceHolderImages.find(img => img.id === module?.imageId);
   const isCompleted = module ? completedModuleIds.includes(module.id) : false;
 
-  const nextModule = MODULES[moduleIndex + 1];
-  const prevModule = MODULES[moduleIndex - 1];
+  // Encontrar o índice do capítulo atual
+  const currentChapterIndex = useMemo(() => {
+    if (!module || !activeChapterId) return 0;
+    return module.chapters.findIndex(c => c.id === activeChapterId);
+  }, [module, activeChapterId]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -67,6 +70,18 @@ export default function ModuleDetailPage() {
   }
 
   const progressPercent = Math.round((completedModuleIds.length / MODULES.length) * 100);
+
+  const handlePrevChapter = () => {
+    if (currentChapterIndex > 0) {
+      setActiveChapterId(module.chapters[currentChapterIndex - 1].id);
+    }
+  };
+
+  const handleNextChapter = () => {
+    if (currentChapterIndex < module.chapters.length - 1) {
+      setActiveChapterId(module.chapters[currentChapterIndex + 1].id);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background text-white flex flex-col selection:bg-primary/30 relative">
@@ -133,6 +148,9 @@ export default function ModuleDetailPage() {
             </div>
 
             <div className="text-muted-foreground text-lg leading-relaxed font-medium max-w-4xl border-l-2 border-primary/20 pl-6">
+               <div className="mb-4 text-white font-black italic uppercase tracking-tight">
+                 Capítulo Atual: {module.chapters[currentChapterIndex]?.title}
+               </div>
                {module.content}
             </div>
 
@@ -157,17 +175,17 @@ export default function ModuleDetailPage() {
               <div className="flex items-center gap-3">
                 <Button 
                   variant="secondary" 
-                  disabled={!prevModule}
-                  onClick={() => router.push(`/modules/${prevModule?.id}`)}
-                  className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic hover:bg-white/10 disabled:opacity-30"
+                  disabled={currentChapterIndex === 0}
+                  onClick={handlePrevChapter}
+                  className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic hover:bg-white/10 disabled:opacity-30 disabled:grayscale"
                 >
                   <ChevronLeft className="w-5 h-5 mr-1" /> Anterior
                 </Button>
                 <Button 
                   variant="secondary"
-                  disabled={!nextModule}
-                  onClick={() => router.push(`/modules/${nextModule?.id}`)}
-                  className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic hover:bg-white/10 disabled:opacity-30"
+                  disabled={currentChapterIndex === module.chapters.length - 1}
+                  onClick={handleNextChapter}
+                  className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic hover:bg-white/10 disabled:opacity-30 disabled:grayscale"
                 >
                   Próximo <ChevronRight className="w-5 h-5 ml-1" />
                 </Button>
