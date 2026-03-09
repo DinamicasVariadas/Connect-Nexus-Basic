@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Activity, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import Particles from '@/components/ui/particles';
 
 export default function LoginPage() {
@@ -38,8 +38,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-background overflow-hidden">
-      {/* Background Particles Layer */}
+    <div className="relative min-h-screen bg-[#0F0F0F] overflow-hidden">
+      {/* Background Particles Layer (z-index 0) */}
       <Particles
         className="absolute inset-0 z-0 pointer-events-none"
         quantity={80}
@@ -52,20 +52,17 @@ export default function LoginPage() {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0" />
 
-      {/* Main Content Layer */}
+      {/* Content Layer (z-index 10) */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         <div className="w-full max-w-md">
-          <div className="mb-10 text-center animate-in slide-in-from-top-8 duration-700">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-primary rounded-2xl shadow-[0_0_30px_rgba(225,29,46,0.4)] mb-6 transform -rotate-3">
-              <Activity className="text-white w-12 h-12" />
-            </div>
-            <h1 className="text-5xl font-black text-white font-headline tracking-tighter italic uppercase">
+          <div className="mb-12 text-center animate-in slide-in-from-top-8 duration-700">
+            <h1 className="text-6xl font-black text-white font-headline tracking-tighter italic uppercase">
               Connect<span className="text-primary">Nexus</span>
             </h1>
-            <p className="text-muted-foreground font-bold uppercase tracking-[0.3em] text-[10px] mt-2">Elite Training Platform</p>
+            <p className="text-muted-foreground font-bold uppercase tracking-[0.4em] text-[10px] mt-2">Elite Training Platform</p>
           </div>
           
-          <Card className="glass-morphism border-white/10 animate-in fade-in zoom-in-95 duration-700 rounded-2xl">
+          <Card className="glass-morphism border-white/10 animate-in fade-in zoom-in-95 duration-700 rounded-3xl shadow-2xl">
             <CardHeader className="space-y-1">
               <CardTitle className="text-2xl font-black italic uppercase tracking-tight">Login de Atleta</CardTitle>
               <CardDescription className="font-medium text-muted-foreground">Acesse seus protocolos e métricas de desempenho.</CardDescription>
@@ -77,7 +74,7 @@ export default function LoginPage() {
                   <Input 
                     id="email" 
                     type="email" 
-                    placeholder="ex: atleta@pro.com" 
+                    placeholder="atleta@pro.com" 
                     required 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -99,7 +96,7 @@ export default function LoginPage() {
                     className="bg-black/40 border-white/5 focus:border-primary/50 h-12 rounded-xl"
                   />
                 </div>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-xl font-headline uppercase font-black italic text-lg shadow-[0_10px_20px_rgba(225,29,46,0.25)] transition-all hover:translate-y-[-2px]" disabled={loading}>
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_20px_rgba(225,29,46,0.3)] transition-all hover:translate-y-[-2px]" disabled={loading}>
                   {loading ? "Sincronizando..." : "Acessar Sistema"}
                 </Button>
               </form>
