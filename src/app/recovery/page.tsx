@@ -40,7 +40,7 @@ export default function RecoveryPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#0F0F0F] overflow-hidden">
+    <div className="relative min-h-screen bg-background overflow-hidden">
       {/* Background Particles Layer */}
       <Particles
         className="absolute inset-0 z-0 pointer-events-none"
@@ -54,18 +54,18 @@ export default function RecoveryPage() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         <div className="w-full max-w-md">
           <div className="mb-10 text-center">
-            <h1 className="text-5xl font-black text-white font-headline tracking-tighter italic uppercase">
+            <h1 className="text-5xl font-black text-white font-headline tracking-tighter italic uppercase leading-none">
               Connect<span className="text-primary">Nexus</span>
             </h1>
-            <p className="text-muted-foreground uppercase tracking-widest text-[10px] font-bold mt-1">Recuperação Tática</p>
+            <p className="text-muted-foreground uppercase tracking-widest text-[10px] font-bold mt-3">Recuperação Tática</p>
           </div>
 
-          <Card className="glass-morphism border-white/10 animate-in fade-in slide-in-from-bottom-4 duration-700 rounded-3xl shadow-2xl">
+          <Card className="glass-morphism border-white/10 animate-in fade-in slide-in-from-bottom-4 duration-700 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
             <CardHeader>
-              <CardTitle className="text-xl font-black italic uppercase">
+              <CardTitle className="text-xl font-black italic uppercase text-white">
                 Recuperar Senha
               </CardTitle>
-              <CardDescription className="font-medium text-muted-foreground">Insira seu e-mail para receber as instruções.</CardDescription>
+              <CardDescription className="font-medium text-muted-foreground/80">Insira seu e-mail para receber as instruções.</CardDescription>
             </CardHeader>
             <CardContent>
               {!sent ? (
@@ -79,17 +79,17 @@ export default function RecoveryPage() {
                       required 
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="bg-black/40 border-white/5 focus:border-primary/50 h-12 rounded-xl"
+                      className="bg-black/60 border-white/5 focus:border-primary/50 h-12 rounded-xl text-white placeholder:text-white/20"
                     />
                   </div>
-                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_20px_rgba(225,29,46,0.3)] transition-all hover:translate-y-[-2px]" disabled={loading}>
+                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 h-14 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_20px_rgba(225,29,46,0.3)] transition-all hover:translate-y-[-2px] text-white" disabled={loading}>
                     {loading ? "Enviando Protocolo..." : "Enviar Instruções"}
                   </Button>
                 </form>
               ) : (
                 <div className="text-center py-4 space-y-4 animate-in fade-in zoom-in-95">
-                  <p className="text-sm text-muted-foreground">Instruções enviadas para <b>{email}</b>.</p>
-                  <Button variant="outline" className="w-full border-white/10 rounded-xl" onClick={() => setSent(false)}>Tentar outro e-mail</Button>
+                  <p className="text-sm text-muted-foreground font-medium">Instruções enviadas para <b className="text-white">{email}</b>.</p>
+                  <Button variant="outline" className="w-full border-white/10 rounded-xl hover:bg-white/5" onClick={() => setSent(false)}>Tentar outro e-mail</Button>
                 </div>
               )}
             </CardContent>

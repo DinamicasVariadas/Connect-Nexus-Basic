@@ -4,38 +4,15 @@
 
 @layer base {
   :root {
-    --background: 0 0% 6%; /* #0F0F0F */
-    --foreground: 210 20% 98%; /* #F9FAFB */
-    --card: 0 0% 12%; /* #1F1F1F */
+    --background: 0 0% 2%; /* Quase preto absoluto para máxima profundidade */
+    --foreground: 210 20% 98%;
+    --card: 0 0% 6%; /* Cards levemente mais claros que o fundo para contraste sutil */
     --card-foreground: 210 20% 98%;
-    --popover: 0 0% 10%;
+    --popover: 0 0% 4%;
     --popover-foreground: 210 20% 98%;
     --primary: 355 77% 50%; /* #E11D2E */
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 14% 65%; /* #9CA3AF */
-    --muted-foreground: 215 14% 65%;
-    --accent: 355 77% 50%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 355 77% 50%;
-    --radius: 0.75rem;
-  }
-
-  .dark {
-    --background: 0 0% 6%;
-    --foreground: 210 20% 98%;
-    --card: 0 0% 12%;
-    --card-foreground: 210 20% 98%;
-    --popover: 0 0% 10%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 355 77% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 15%;
+    --secondary: 0 0% 10%;
     --secondary-foreground: 210 20% 98%;
     --muted: 215 14% 65%;
     --muted-foreground: 215 14% 65%;
@@ -43,8 +20,31 @@
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 20% 98%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 355 77% 50%;
+    --radius: 1.25rem;
+  }
+
+  .dark {
+    --background: 0 0% 2%;
+    --foreground: 210 20% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 210 20% 98%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 355 77% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 14% 65%;
+    --muted-foreground: 215 14% 65%;
+    --accent: 355 77% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
     --ring: 355 77% 50%;
   }
 }
@@ -55,7 +55,8 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
-    background-image: radial-gradient(circle at 50% 50%, rgba(225, 29, 46, 0.05) 0%, transparent 50%);
+    /* Adicionando uma vinheta sutil para foco central */
+    background-image: radial-gradient(circle at 50% 50%, rgba(225, 29, 46, 0.03) 0%, transparent 70%);
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tighter uppercase;
@@ -63,13 +64,18 @@
 }
 
 .glass-morphism {
-  @apply bg-card/40 backdrop-blur-xl border border-white/5 shadow-2xl;
-}
-
-.sport-gradient {
-  background: linear-gradient(135deg, #0F0F0F 0%, #1F1F1F 100%);
+  @apply bg-card/60 backdrop-blur-2xl border border-white/5 shadow-2xl;
 }
 
 .accent-gradient {
   background: linear-gradient(135deg, #E11D2E 0%, #FF3B3B 100%);
+}
+
+.animate-progress-fast {
+  animation: progress-fast 2s ease-in-out infinite;
+}
+
+@keyframes progress-fast {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
