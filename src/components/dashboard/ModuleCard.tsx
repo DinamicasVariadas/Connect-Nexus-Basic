@@ -7,6 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
+import React from 'react';
 
 interface ModuleCardProps {
   id: string;
@@ -14,73 +15,70 @@ interface ModuleCardProps {
   description: string;
   imageUrl: string;
   isCompleted: boolean;
+  priority?: boolean;
 }
 
-export function ModuleCard({ id, title, description, imageUrl, isCompleted }: ModuleCardProps) {
+// React.memo to prevent unnecessary re-renders of cards in the list
+export const ModuleCard = React.memo(({ id, title, description, imageUrl, isCompleted, priority = false }: ModuleCardProps) => {
   const router = useRouter();
 
   return (
     <Card className={cn(
-      "group relative flex flex-col h-full overflow-hidden transition-all duration-500 hover:scale-[1.02] glass-morphism border-white/10 hover:border-primary/50 shadow-2xl rounded-3xl",
+      "group relative flex flex-col h-full overflow-hidden transition-all duration-300 hover:scale-[1.01] glass-morphism border-white/10 hover:border-primary/50 shadow-2xl rounded-3xl",
       isCompleted && "border-primary/40 bg-primary/5"
     )}>
-      {/* Top Image Area */}
-      <div className="relative h-64 w-full overflow-hidden shrink-0">
+      <div className="relative h-60 w-full overflow-hidden shrink-0">
         <Image 
           src={imageUrl} 
           alt={title} 
           fill 
-          className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[0.2] group-hover:grayscale-0" 
-          data-ai-hint="volleyball athlete training"
+          priority={priority}
+          className="object-cover transition-transform duration-700 group-hover:scale-105" 
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
         
-        {/* Badge Overlay */}
-        <div className="absolute top-5 left-5">
-           <div className="px-4 py-1.5 bg-black/80 backdrop-blur-md rounded-full border border-white/10 flex items-center gap-2 shadow-lg">
-              <Activity className="w-3 h-3 text-primary animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Treinamento</span>
+        <div className="absolute top-4 left-4">
+           <div className="px-3 py-1 bg-black/80 backdrop-blur-md rounded-full border border-white/10 flex items-center gap-2">
+              <Activity className="w-3 h-3 text-primary" />
+              <span className="text-[9px] font-black uppercase tracking-widest text-white">Treino</span>
            </div>
         </div>
 
         {isCompleted && (
-          <div className="absolute top-5 right-5 bg-primary text-white p-2 rounded-full shadow-[0_0_20px_rgba(225,29,46,0.6)] animate-in zoom-in-50 duration-500">
-            <CheckCircle2 className="w-6 h-6" />
+          <div className="absolute top-4 right-4 bg-primary text-white p-1.5 rounded-full shadow-lg">
+            <CheckCircle2 className="w-5 h-5" />
           </div>
         )}
       </div>
 
-      {/* Content Area */}
-      <CardHeader className="relative z-10 pt-8 px-8">
-        <CardTitle className="font-headline text-2xl font-black italic text-white group-hover:text-primary transition-colors uppercase tracking-tighter leading-[1.1]">
+      <CardHeader className="relative z-10 pt-6 px-6">
+        <CardTitle className="font-headline text-xl font-black italic text-white group-hover:text-primary transition-colors uppercase tracking-tighter leading-tight">
           {title}
         </CardTitle>
       </CardHeader>
 
-      <CardContent className="relative z-10 px-8 pb-8 flex-grow">
-        <p className="text-muted-foreground text-sm leading-relaxed font-medium line-clamp-3">
+      <CardContent className="relative z-10 px-6 pb-6 flex-grow">
+        <p className="text-muted-foreground text-xs leading-relaxed font-medium line-clamp-2">
           {description}
         </p>
       </CardContent>
 
-      {/* Footer Area with Red High-Performance Button */}
-      <CardFooter className="relative z-10 p-8 pt-0 mt-auto">
+      <CardFooter className="relative z-10 p-6 pt-0 mt-auto">
         <Button 
           variant="default" 
-          className={cn(
-            "w-full h-14 rounded-2xl font-headline uppercase font-black italic tracking-wider transition-all duration-500 text-lg",
-            "bg-primary hover:bg-primary/90 text-white shadow-[0_8px_20px_rgba(225,29,46,0.3)] hover:shadow-[0_12px_25px_rgba(225,29,46,0.5)] hover:translate-y-[-2px]" 
-          )}
+          className="w-full h-12 rounded-xl font-headline uppercase font-black italic tracking-wider transition-all bg-primary hover:bg-primary/90 text-white text-base"
           onClick={() => router.push(`/modules/${id}`)}
         >
           <span className="flex items-center gap-2">
-            {isCompleted ? "Rever Treino" : "Iniciar Treino"} <ChevronRight className="w-5 h-5" />
+            {isCompleted ? "Rever" : "Iniciar"} <ChevronRight className="w-4 h-4" />
           </span>
         </Button>
       </CardFooter>
       
-      {/* Subtle Glow Effect on Hover */}
-      <div className="absolute -bottom-1 left-0 h-1 bg-primary w-0 group-hover:w-full transition-all duration-700 shadow-[0_0_15px_rgba(225,29,46,1)]" />
+      <div className="absolute bottom-0 left-0 h-0.5 bg-primary w-0 group-hover:w-full transition-all duration-500 shadow-[0_0_10px_rgba(225,29,46,1)]" />
     </Card>
   );
-}
+});
+
+ModuleCard.displayName = "ModuleCard";

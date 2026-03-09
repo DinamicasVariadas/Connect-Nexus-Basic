@@ -5,7 +5,6 @@ import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/auth-context';
 import { useProgress } from '@/hooks/use-progress';
 import { MODULES } from '@/lib/modules-data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { 
   ChevronLeft, 
@@ -16,22 +15,19 @@ import {
   Layers,
   Circle,
   MessageSquare,
-  Send,
-  User as UserIcon
+  Send
 } from 'lucide-react';
-import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useEffect, useMemo, useState } from 'react';
 import { Textarea } from '@/components/ui/textarea';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 const FAKE_TESTIMONIALS = [
   {
     id: '1',
     user: 'Coach Ricardo',
     role: 'Técnico de Base',
-    content: 'Este capítulo de saque mudou minha percepção sobre o tempo de bola. Sensacional!',
+    content: 'Este capítulo mudou minha percepção sobre o tempo de bola. Sensacional!',
     rating: 5,
     date: 'Há 2 dias'
   },
@@ -39,7 +35,7 @@ const FAKE_TESTIMONIALS = [
     id: '2',
     user: 'Prof. Ana Paula',
     role: 'Coordenadora Técnica',
-    content: 'As dinâmicas de recepção são muito práticas. Apliquei hoje no treino e os atletas adoraram a variação.',
+    content: 'As dinâmicas são muito práticas. Apliquei hoje no treino e os atletas adoraram.',
     rating: 5,
     date: 'Há 5 dias'
   },
@@ -47,7 +43,7 @@ const FAKE_TESTIMONIALS = [
     id: '3',
     user: 'Lucas Atleta Pro',
     role: 'Ponteiro Profissional',
-    content: 'O ConnectNexus é o que faltava para elevar o nível técnico no Brasil. Conteúdo de elite.',
+    content: 'O ConnectNexus é o que faltava para elevar o nível técnico no Brasil.',
     rating: 4,
     date: 'Há 1 semana'
   }
@@ -67,10 +63,10 @@ export default function ModuleDetailPage() {
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
 
-  const moduleIndex = useMemo(() => MODULES.findIndex(m => m.id === moduleId), [moduleId]);
-  const module = MODULES[moduleIndex];
+  const module = useMemo(() => MODULES.find(m => m.id === moduleId), [moduleId]);
   
-  const progress = moduleProgressData[moduleId] || { completedChapters: [], status: 'not_started' };
+  const progress = useMemo(() => moduleProgressData[moduleId] || { completedChapters: [], status: 'not_started' }, [moduleProgressData, moduleId]);
+  
   const isChapterCompleted = (chapterId: string) => progress.completedChapters.includes(chapterId);
 
   const currentChapterIndex = useMemo(() => {
@@ -87,16 +83,12 @@ export default function ModuleDetailPage() {
     }
   }, [user, authLoading, router, module, activeChapterId]);
 
-  if (!module) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-white p-6">
-        <div className="text-center space-y-4">
-          <h1 className="text-4xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolo não encontrado</h1>
-          <Button onClick={() => router.push('/dashboard')} variant="outline" className="rounded-xl border-primary/50 text-primary font-headline italic uppercase">Voltar ao Painel</Button>
-        </div>
-      </div>
-    );
-  }
+  const progressPercent = useMemo(() => {
+    if (!module || module.chapters.length === 0) return 0;
+    return Math.round((progress.completedChapters.length / module.chapters.length) * 100);
+  }, [module, progress.completedChapters]);
+
+  if (!module) return null;
 
   if (authLoading || progressLoading) {
     return (
@@ -108,10 +100,6 @@ export default function ModuleDetailPage() {
       </div>
     );
   }
-
-  const progressPercent = module.chapters.length > 0 
-    ? Math.round((progress.completedChapters.length / module.chapters.length) * 100)
-    : 0;
 
   const handlePrevChapter = () => {
     if (currentChapterIndex > 0) {
@@ -127,71 +115,60 @@ export default function ModuleDetailPage() {
     }
   };
 
-  const handleToggleChapter = () => {
-    if (activeChapterId) {
-      toggleChapterCompletion(moduleId, activeChapterId);
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-background text-white flex flex-col selection:bg-primary/30 relative">
+    <div className="min-h-screen bg-background text-white flex flex-col selection:bg-primary/30 relative overflow-x-hidden">
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-primary/5 blur-[160px] pointer-events-none z-0" />
 
-      <nav className="z-50 px-8 py-6 flex items-center justify-between border-b border-white/5 bg-black/40 backdrop-blur-md sticky top-0">
-        <div className="flex items-center gap-6">
-          <Button 
-            variant="ghost" 
-            onClick={() => router.push('/dashboard')}
-            className="group text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all p-0 flex items-center gap-2"
-          >
-            <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Voltar ao Painel
-          </Button>
-        </div>
+      <nav className="z-50 px-8 py-4 flex items-center justify-between border-b border-white/5 bg-black/40 backdrop-blur-md sticky top-0">
+        <Button 
+          variant="ghost" 
+          onClick={() => router.push('/dashboard')}
+          className="group text-[10px] font-black uppercase tracking-widest hover:text-primary p-0 flex items-center gap-2"
+        >
+          <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Voltar ao Painel
+        </Button>
         
         <div className="flex items-center gap-4">
           <div className="flex flex-col items-end hidden sm:flex">
              <span className="text-[10px] font-black uppercase text-white tracking-widest">{user?.email?.split('@')[0]}</span>
              <span className="text-[8px] font-bold text-primary uppercase tracking-widest italic">Atleta Elite</span>
           </div>
-          <Avatar className="w-10 h-10 border border-primary/40">
-            <AvatarFallback className="bg-primary/20 text-primary font-black">
+          <Avatar className="w-9 h-9 border border-primary/40">
+            <AvatarFallback className="bg-primary/20 text-primary font-black text-xs">
               {user?.email?.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
         </div>
       </nav>
 
-      <main className="relative z-10 flex-1 flex flex-col lg:flex-row p-6 md:p-10 gap-10 max-w-[1600px] mx-auto w-full">
+      <main className="relative z-10 flex-1 flex flex-col lg:flex-row p-6 md:p-8 gap-8 max-w-[1600px] mx-auto w-full">
         
-        <div className="flex-grow flex flex-col gap-8 lg:w-3/4 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          
-          <div className="w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-black/40">
+        <div className="flex-grow flex flex-col gap-8 lg:w-3/4 animate-in fade-in duration-500">
+          <div className="w-full aspect-video rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-black/40">
             <iframe 
               src="https://drive.google.com/file/d/1_F1N2y9wSWVmlO3d7mC4Zr0pTEKQViyb/preview" 
               width="100%" 
-              height="600"
+              height="100%"
               className="border-none"
               allow="autoplay"
+              loading="lazy"
             ></iframe>
           </div>
 
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-center gap-5">
-                 <div className="w-14 h-14 bg-card rounded-2xl flex items-center justify-center border border-white/10 shadow-lg">
-                    <Activity className="text-primary w-8 h-8" />
+                 <div className="w-12 h-12 bg-card rounded-2xl flex items-center justify-center border border-white/10 shadow-lg">
+                    <Activity className="text-primary w-6 h-6" />
                  </div>
                  <div>
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Protocolo: {module.id.toUpperCase()}</span>
-                    <h1 className="text-3xl font-black font-headline italic uppercase tracking-tighter leading-tight text-white">{module.name}</h1>
+                    <h1 className="text-2xl font-black font-headline italic uppercase tracking-tighter leading-tight text-white">{module.name}</h1>
                  </div>
-              </div>
-              <div className="flex items-center gap-1 text-primary">
-                {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-current" />)}
               </div>
             </div>
 
-            <div className="text-muted-foreground text-lg leading-relaxed font-medium max-w-4xl border-l-2 border-primary/20 pl-6 bg-white/5 p-8 rounded-r-3xl">
+            <div className="text-muted-foreground text-base leading-relaxed font-medium bg-white/5 p-8 rounded-[32px] border border-white/5">
                <div className="mb-4 text-white font-black italic uppercase tracking-tight flex items-center gap-2 text-xl">
                  Capítulo {currentChapterIndex + 1}: {module.chapters[currentChapterIndex]?.title}
                  {activeChapterId && isChapterCompleted(activeChapterId) && (
@@ -201,184 +178,112 @@ export default function ModuleDetailPage() {
                {module.content}
             </div>
 
-            <div className="pt-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/5">
+            <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-6">
               <Button 
-                onClick={handleToggleChapter}
+                onClick={() => activeChapterId && toggleChapterCompletion(moduleId, activeChapterId)}
                 className={cn(
-                  "h-14 px-10 rounded-2xl font-headline uppercase font-black italic text-lg transition-all duration-500",
+                  "h-12 px-8 rounded-xl font-headline uppercase font-black italic text-base transition-all duration-300",
                   activeChapterId && isChapterCompleted(activeChapterId)
                     ? "bg-green-600/20 text-green-500 border border-green-500/30 hover:bg-green-600/30" 
-                    : "bg-primary hover:bg-primary/90 text-white shadow-[0_8px_32px_rgba(225,29,46,0.4)]"
+                    : "bg-primary hover:bg-primary/90 text-white shadow-lg"
                 )}
               >
-                {activeChapterId && isChapterCompleted(activeChapterId) ? (
-                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Capítulo Concluído</span>
-                ) : (
-                  <span className="flex items-center gap-3"><Circle className="w-5 h-5" /> Marcar como Concluído</span>
-                )}
+                {activeChapterId && isChapterCompleted(activeChapterId) ? "Capítulo Concluído" : "Marcar como Concluído"}
               </Button>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <Button 
                   variant="secondary" 
                   disabled={currentChapterIndex === 0}
                   onClick={handlePrevChapter}
-                  className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic hover:bg-white/10 disabled:opacity-30 disabled:grayscale"
+                  className="h-12 px-6 rounded-xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic"
                 >
-                  <ChevronLeft className="w-5 h-5 mr-1" /> Anterior
+                  Anterior
                 </Button>
                 <Button 
                   variant="secondary"
                   disabled={currentChapterIndex === module.chapters.length - 1}
                   onClick={handleNextChapter}
-                  className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic hover:bg-white/10 disabled:opacity-30 disabled:grayscale"
+                  className="h-12 px-6 rounded-xl bg-white/5 border border-white/10 text-white font-headline uppercase font-black italic"
                 >
-                  Próximo <ChevronRight className="w-5 h-5 ml-1" />
+                  Próximo
                 </Button>
               </div>
             </div>
 
-            <div className="mt-16 space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+            <div className="mt-12 space-y-8 animate-in fade-in duration-700">
                <div className="flex items-center gap-3">
-                  <MessageSquare className="text-primary w-6 h-6" />
-                  <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Avaliações do Capítulo</h3>
+                  <MessageSquare className="text-primary w-5 h-5" />
+                  <h3 className="text-xl font-black font-headline italic uppercase tracking-tighter text-white">Avaliações</h3>
                </div>
 
-               <div className="glass-morphism p-8 rounded-[32px] border border-white/10 space-y-6">
-                  <div className="flex flex-col gap-4">
-                    <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Sua Avaliação</span>
-                    <div className="flex items-center gap-2">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button 
-                          key={star} 
-                          onClick={() => setRating(star)}
-                          className="transition-transform hover:scale-125 focus:outline-none"
-                        >
-                          <Star className={cn("w-6 h-6", star <= rating ? "text-primary fill-primary" : "text-white/20")} />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Textarea 
-                      placeholder="Deixe seu feedback sobre este protocolo..."
-                      value={comment}
-                      onChange={(e) => setComment(e.target.value)}
-                      className="bg-black/40 border-white/5 focus:border-primary/50 rounded-2xl min-h-[120px] text-white placeholder:text-white/20 p-6"
-                    />
-                    <div className="flex justify-end">
-                      <Button className="bg-primary hover:bg-primary/90 rounded-xl px-8 h-12 flex items-center gap-2 font-headline uppercase font-black italic">
-                        Enviar Feedback <Send className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-               </div>
-
-               <div className="space-y-6">
-                  <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Feedback da Comunidade ConnectNexus</span>
-                  <div className="grid gap-6">
-                    {FAKE_TESTIMONIALS.map((testimonial) => (
-                      <div key={testimonial.id} className="p-6 bg-white/5 border border-white/5 rounded-[24px] flex flex-col md:flex-row gap-6 hover:border-primary/20 transition-all">
-                        <Avatar className="w-12 h-12 border border-white/10 shrink-0">
-                          <AvatarFallback className="bg-white/10 text-white/40 font-bold uppercase">
-                            {testimonial.user.charAt(0)}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="flex-grow space-y-2">
-                          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
-                             <div className="flex flex-col">
-                                <span className="font-black italic uppercase tracking-tight text-white">{testimonial.user}</span>
-                                <span className="text-[8px] font-bold text-primary uppercase tracking-widest">{testimonial.role}</span>
-                             </div>
-                             <div className="flex items-center gap-1">
-                               {[1,2,3,4,5].map(i => (
-                                 <Star key={i} className={cn("w-3 h-3", i <= testimonial.rating ? "text-primary fill-primary" : "text-white/10")} />
-                               ))}
-                             </div>
-                          </div>
-                          <p className="text-muted-foreground text-sm font-medium leading-relaxed italic">"{testimonial.content}"</p>
-                          <span className="text-[8px] text-white/20 font-bold uppercase block text-right">{testimonial.date}</span>
-                        </div>
-                      </div>
+               <div className="glass-morphism p-6 rounded-[24px] border border-white/10 space-y-4">
+                  <div className="flex items-center gap-2">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button key={star} onClick={() => setRating(star)} className="transition-transform hover:scale-110">
+                        <Star className={cn("w-5 h-5", star <= rating ? "text-primary fill-primary" : "text-white/10")} />
+                      </button>
                     ))}
                   </div>
+                  <Textarea 
+                    placeholder="Feedback do protocolo..."
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    className="bg-black/40 border-white/5 focus:border-primary/50 rounded-xl min-h-[100px] text-sm text-white p-4"
+                  />
+                  <Button className="bg-primary hover:bg-primary/90 rounded-lg px-6 h-10 font-headline uppercase font-black italic text-xs">
+                    Enviar Feedback <Send className="w-3 h-3 ml-2" />
+                  </Button>
+               </div>
+
+               <div className="grid gap-4">
+                {FAKE_TESTIMONIALS.map((t) => (
+                  <div key={t.id} className="p-5 bg-white/5 border border-white/5 rounded-[20px] flex gap-4 hover:border-primary/20 transition-all">
+                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold text-white/40">{t.user.charAt(0)}</div>
+                    <div className="flex-grow space-y-1">
+                      <div className="flex justify-between">
+                        <span className="font-black italic uppercase text-xs text-white">{t.user}</span>
+                        <div className="flex gap-0.5">
+                          {[1,2,3,4,5].map(i => <Star key={i} className={cn("w-2.5 h-2.5", i <= t.rating ? "text-primary fill-primary" : "text-white/10")} />)}
+                        </div>
+                      </div>
+                      <p className="text-muted-foreground text-xs font-medium italic">"{t.content}"</p>
+                    </div>
+                  </div>
+                ))}
                </div>
             </div>
           </div>
         </div>
 
-        <div className="lg:w-[350px] shrink-0 animate-in fade-in slide-in-from-right-4 duration-700">
-           <div className="glass-morphism p-8 rounded-[40px] border border-white/5 sticky top-28 flex flex-col gap-10">
-              <div className="flex items-center gap-5">
-                 <div className="relative w-16 h-16 rounded-full border-2 border-white/5 flex items-center justify-center font-headline font-black">
-                    <span className="text-xl text-primary drop-shadow-[0_0_8px_rgba(225,29,46,0.6)]">{progressPercent}%</span>
+        <div className="lg:w-[320px] shrink-0">
+           <div className="glass-morphism p-6 rounded-[32px] border border-white/5 sticky top-24 flex flex-col gap-8">
+              <div className="flex items-center gap-4">
+                 <div className="relative w-12 h-12 rounded-full border-2 border-white/5 flex items-center justify-center font-headline font-black">
+                    <span className="text-xs text-primary">{progressPercent}%</span>
                     <svg className="absolute inset-0 w-full h-full -rotate-90">
-                      <circle 
-                        cx="32" cy="32" r="30" 
-                        fill="transparent" 
-                        stroke="currentColor" 
-                        strokeWidth="3" 
-                        className="text-primary"
-                        strokeDasharray={188.4}
-                        strokeDashoffset={188.4 - (188.4 * progressPercent) / 100}
-                        strokeLinecap="round"
-                      />
+                      <circle cx="24" cy="24" r="22" fill="transparent" stroke="currentColor" strokeWidth="2" className="text-primary" strokeDasharray={138.2} strokeDashoffset={138.2 - (138.2 * progressPercent) / 100} />
                     </svg>
                  </div>
-                 <div>
-                    <h3 className="text-sm font-black uppercase tracking-[0.1em] text-white leading-none">Cronograma</h3>
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-[0.05em] mt-1">Status do Protocolo</p>
-                 </div>
+                 <h3 className="text-xs font-black uppercase tracking-[0.1em] text-white">Cronograma</h3>
               </div>
 
-              <div className="relative flex flex-col gap-8 pb-4">
-                <div className="absolute left-[13px] top-4 bottom-4 w-[2px] bg-white/5" />
-
+              <div className="flex flex-col gap-6">
                 {module.chapters.map((chapter, index) => {
                   const isCurrent = chapter.id === activeChapterId;
                   const isCompleted = isChapterCompleted(chapter.id);
-                  
                   return (
                     <div 
                       key={chapter.id} 
-                      onClick={() => {
-                        setActiveChapterId(chapter.id);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className={cn(
-                        "relative flex items-center justify-between gap-4 group cursor-pointer transition-all",
-                        isCurrent && "scale-[1.05]"
-                      )}
+                      onClick={() => { setActiveChapterId(chapter.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      className={cn("flex items-center gap-4 cursor-pointer group transition-all", isCurrent && "scale-[1.02]")}
                     >
-                      <div className="flex items-center gap-5 flex-grow min-w-0">
-                        <div className={cn(
-                          "relative z-10 w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-500",
-                          isCurrent 
-                            ? "bg-background border-primary shadow-[0_0_20px_rgba(225,29,46,0.8)]" 
-                            : isCompleted 
-                              ? "bg-green-600/20 border-green-500"
-                              : "bg-black/60 border-white/10 group-hover:border-white/30"
-                        )}>
-                          {isCompleted ? (
-                            <CheckCircle2 className="w-4 h-4 text-green-500" />
-                          ) : (
-                            <div className={cn("w-2 h-2 rounded-full", isCurrent ? "bg-primary animate-pulse shadow-[0_0_10px_#E11D2E]" : "bg-white/20")} />
-                          )}
-                        </div>
-                        <span className={cn(
-                          "text-[12px] font-black uppercase italic tracking-tighter truncate leading-tight transition-all duration-300",
-                          isCurrent ? "text-primary translate-x-1" : isCompleted ? "text-white/80" : "text-white/40 group-hover:text-white/80"
-                        )}>
-                          {index + 1}. {chapter.title}
-                        </span>
+                      <div className={cn("w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", isCurrent ? "border-primary bg-primary/10" : isCompleted ? "border-green-500 bg-green-500/10" : "border-white/10")}>
+                        {isCompleted ? <CheckCircle2 className="w-3 h-3 text-green-500" /> : <div className={cn("w-1.5 h-1.5 rounded-full", isCurrent ? "bg-primary animate-pulse" : "bg-white/20")} />}
                       </div>
-                      <div className={cn(
-                        "w-7 h-7 rounded-xl flex items-center justify-center transition-all",
-                        isCurrent ? "bg-primary/10 text-primary" : "bg-white/5 text-white/10 group-hover:bg-white/10"
-                      )}>
-                         <ChevronRight className="w-4 h-4" />
-                      </div>
+                      <span className={cn("text-[11px] font-black uppercase italic tracking-tighter truncate transition-all", isCurrent ? "text-primary" : isCompleted ? "text-white/80" : "text-white/40")}>
+                        {index + 1}. {chapter.title}
+                      </span>
                     </div>
                   );
                 })}
@@ -388,14 +293,9 @@ export default function ModuleDetailPage() {
                 <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-4 flex items-center gap-2">
                   <Layers className="w-3 h-3" /> Outros Protocolos
                 </p>
-                <div className="flex flex-col gap-2">
-                  {MODULES.filter(m => m.id !== moduleId).map(other => (
-                    <Button
-                      key={other.id}
-                      variant="ghost"
-                      onClick={() => router.push(`/modules/${other.id}`)}
-                      className="justify-start h-10 px-4 rounded-xl text-[10px] font-bold uppercase tracking-tight text-white/40 hover:text-white hover:bg-white/5"
-                    >
+                <div className="flex flex-col gap-1">
+                  {MODULES.filter(m => m.id !== moduleId).slice(0, 3).map(other => (
+                    <Button key={other.id} variant="ghost" onClick={() => router.push(`/modules/${other.id}`)} className="justify-start h-8 px-3 rounded-lg text-[9px] font-bold uppercase text-white/40 hover:text-white hover:bg-white/5">
                       {other.name}
                     </Button>
                   ))}
@@ -405,8 +305,8 @@ export default function ModuleDetailPage() {
         </div>
       </main>
 
-      <footer className="py-12 px-8 border-t border-white/5 bg-black/40 text-center">
-         <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">ConnectNexus Academy &copy; 2024 • Tecnologia & Performance Esportiva</p>
+      <footer className="py-8 px-8 border-t border-white/5 bg-black/40 text-center">
+         <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">ConnectNexus &copy; 2024</p>
       </footer>
     </div>
   );
