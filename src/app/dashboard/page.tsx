@@ -77,16 +77,36 @@ export default function DashboardPage() {
         <div className="h-6 w-px bg-white/10" />
 
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group"
+            title="Central de Treinamento"
+          >
             <LayoutDashboard className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group"
+            title="Metas de Performance"
+          >
             <Target className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group"
+            title="Perfil do Atleta"
+          >
             <UserIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
-          <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all group"
+            title="Configurações"
+          >
             <Settings className="w-5 h-5 group-hover:scale-110 transition-transform" />
           </Button>
         </div>
@@ -98,7 +118,7 @@ export default function DashboardPage() {
           size="icon" 
           onClick={handleLogout} 
           className="w-10 h-10 rounded-xl hover:bg-destructive/10 hover:text-destructive transition-all"
-          title="Sair"
+          title="Sair do Sistema"
         >
           <LogOut className="w-5 h-5" />
         </Button>
