@@ -8,7 +8,7 @@ import { MODULES, Testimonial } from '@/lib/modules-data';
 import { Button } from '@/components/ui/button';
 import { 
   ChevronLeft, 
-  CheckCircle2, 
+  Check, 
   Activity, 
   Star,
   Layers,
@@ -250,10 +250,14 @@ export default function ModuleDetailPage() {
             </div>
 
             <div className="text-muted-foreground text-base leading-relaxed font-medium bg-white/5 p-8 rounded-[32px] border border-white/5">
-               <div className="mb-4 text-white font-black italic uppercase tracking-tight flex items-center gap-2 text-xl">
+               <div className="mb-4 text-white font-black italic uppercase tracking-tight flex items-center gap-3 text-xl">
                  Capítulo {currentChapterIndex + 1}: {module.chapters[currentChapterIndex]?.title}
                  {activeChapterId && isChapterCompleted(activeChapterId) && (
-                   <CheckCircle2 className="w-6 h-6 text-green-500" />
+                   <div className="w-8 h-8 rounded-full border-2 border-primary flex items-center justify-center bg-black/40">
+                      <div className="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center">
+                        <Check className="w-3.5 h-3.5 text-white stroke-[3px]" />
+                      </div>
+                   </div>
                  )}
                </div>
                {module.content}
@@ -384,8 +388,17 @@ export default function ModuleDetailPage() {
                       onClick={() => { setActiveChapterId(chapter.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                       className={cn("flex items-center gap-4 cursor-pointer group transition-all", isCurrent && "scale-[1.02]")}
                     >
-                      <div className={cn("w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", isCurrent ? "border-primary bg-primary/10" : isCompleted ? "border-green-500 bg-green-500/10" : "border-white/10")}>
-                        {isCompleted ? <CheckCircle2 className="w-3 h-3 text-green-500" /> : <div className={cn("w-1.5 h-1.5 rounded-full", isCurrent ? "bg-primary animate-pulse" : "bg-white/20")} />}
+                      <div className={cn(
+                        "w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", 
+                        isCurrent ? "border-primary bg-primary/10" : isCompleted ? "border-primary bg-black/40 shadow-[0_0_8px_rgba(225,29,46,0.3)]" : "border-white/10"
+                      )}>
+                        {isCompleted ? (
+                          <div className="w-4 h-4 rounded-full bg-green-500 flex items-center justify-center">
+                            <Check className="w-2.5 h-2.5 text-white stroke-[3px]" />
+                          </div>
+                        ) : (
+                          <div className={cn("w-1.5 h-1.5 rounded-full", isCurrent ? "bg-primary animate-pulse" : "bg-white/20")} />
+                        )}
                       </div>
                       <span className={cn("text-[11px] font-black uppercase italic tracking-tighter truncate transition-all", isCurrent ? "text-primary" : isCompleted ? "text-white/80" : "text-white/40")}>
                         {index + 1}. {chapter.title}

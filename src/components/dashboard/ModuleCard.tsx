@@ -2,7 +2,7 @@
 "use client";
 
 import Image from 'next/image';
-import { CheckCircle2, ChevronRight, Activity } from 'lucide-react';
+import { Check, ChevronRight, Activity } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -46,8 +46,12 @@ export const ModuleCard = React.memo(({ id, title, description, imageUrl, isComp
         </div>
 
         {isCompleted && (
-          <div className="absolute top-4 right-4 bg-primary text-white p-1.5 rounded-full shadow-lg">
-            <CheckCircle2 className="w-5 h-5" />
+          <div className="absolute top-4 right-4 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center bg-black/60 backdrop-blur-sm shadow-[0_0_15px_rgba(225,29,46,0.4)]">
+              <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center shadow-[0_0_10px_rgba(34,197,94,0.6)] animate-in zoom-in duration-300">
+                <Check className="w-4 h-4 text-white stroke-[3px]" />
+              </div>
+            </div>
           </div>
         )}
       </div>
