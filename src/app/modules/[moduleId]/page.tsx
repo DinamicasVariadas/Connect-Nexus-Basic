@@ -16,15 +16,24 @@ import {
   Circle,
   MessageSquare,
   Send,
-  FileDown,
   Download
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useEffect, useMemo, useState } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { useToast } from '@/hooks/use-toast';
 
-const FAKE_TESTIMONIALS = [
+interface Testimonial {
+  id: string;
+  user: string;
+  role: string;
+  content: string;
+  rating: number;
+  date: string;
+}
+
+const INITIAL_TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
     user: 'Marcos Silva',
@@ -55,6 +64,7 @@ export default function ModuleDetailPage() {
   const { moduleId } = useParams() as { moduleId: string };
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  const { toast } = useToast();
   const { 
     moduleProgressData, 
     toggleChapterCompletion, 
@@ -64,6 +74,7 @@ export default function ModuleDetailPage() {
   const [activeChapterId, setActiveChapterId] = useState<string | null>(null);
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS);
 
   const module = useMemo(() => MODULES.find(m => m.id === moduleId), [moduleId]);
   
@@ -89,6 +100,35 @@ export default function ModuleDetailPage() {
     if (!module || module.chapters.length === 0) return 0;
     return Math.round((progress.completedChapters.length / module.chapters.length) * 100);
   }, [module, progress.completedChapters]);
+
+  const handleSendFeedback = () => {
+    if (!comment.trim()) {
+      toast({
+        variant: "destructive",
+        title: "Campo Vazio",
+        description: "Por favor, escreva um comentário antes de enviar."
+      });
+      return;
+    }
+
+    const newTestimonial: Testimonial = {
+      id: Date.now().toString(),
+      user: user?.email?.split('@')[0] || 'Atleta Anônimo',
+      role: 'Atleta ConnectNexus',
+      content: comment,
+      rating: rating,
+      date: 'Agora mesmo'
+    };
+
+    setTestimonials([newTestimonial, ...testimonials]);
+    setComment('');
+    setRating(5);
+    
+    toast({
+      title: "Feedback Enviado",
+      description: "Sua avaliação foi adicionada ao mural de performance."
+    });
+  };
 
   if (!module) return null;
 
@@ -149,7 +189,7 @@ export default function ModuleDetailPage() {
           <div className="w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-card/40 flex flex-col p-4 relative group">
             <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             
-            <div className="w-full h-[600px] md:h-[800px] rounded-2xl overflow-hidden border border-white/5 bg-black/60 relative z-10">
+            <div className="w-full h-[600px] md:h-[900px] rounded-2xl overflow-hidden border border-white/5 bg-black/60 relative z-10">
               <iframe 
                 src="https://drive.google.com/file/d/1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid/preview" 
                 width="100%" 
@@ -255,15 +295,18 @@ export default function ModuleDetailPage() {
                     onChange={(e) => setComment(e.target.value)}
                     className="bg-black/40 border-white/5 focus:border-primary/50 rounded-xl min-h-[100px] text-sm text-white p-4"
                   />
-                  <Button className="bg-primary hover:bg-primary/90 rounded-lg px-6 h-10 font-headline uppercase font-black italic text-xs">
-                    Enviar Feedback <Send className="w-3 h-3 ml-2" />
+                  <Button 
+                    onClick={handleSendFeedback}
+                    className="bg-primary hover:bg-primary/90 rounded-full px-8 h-12 font-headline uppercase font-black italic text-sm flex items-center gap-3"
+                  >
+                    Enviar Feedback <Send className="w-4 h-4" />
                   </Button>
                </div>
 
                <div className="grid gap-4">
-                {FAKE_TESTIMONIALS.map((t) => (
-                  <div key={t.id} className="p-5 bg-white/5 border border-white/5 rounded-[20px] flex gap-4 hover:border-primary/20 transition-all">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold text-white/40">{t.user.charAt(0)}</div>
+                {testimonials.map((t) => (
+                  <div key={t.id} className="p-5 bg-white/5 border border-white/5 rounded-[20px] flex gap-4 hover:border-primary/20 transition-all animate-in slide-in-from-top-4 duration-500">
+                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold text-white/40 uppercase">{t.user.charAt(0)}</div>
                     <div className="flex-grow space-y-1">
                       <div className="flex justify-between">
                         <div className="flex flex-col">
