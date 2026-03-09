@@ -13,17 +13,19 @@ import {
   Play, 
   Activity, 
   ChevronRight, 
-  Star
+  Star,
+  Layers
 } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const { completedModuleIds, markAsComplete, loading: progressLoading } = useProgress();
+  const [activeChapterId, setActiveChapterId] = useState<string | null>(null);
 
   const moduleIndex = useMemo(() => MODULES.findIndex(m => m.id === moduleId), [moduleId]);
   const module = MODULES[moduleIndex];
@@ -37,7 +39,10 @@ export default function ModuleDetailPage() {
     if (!authLoading && !user) {
       router.push('/register');
     }
-  }, [user, authLoading, router]);
+    if (module && !activeChapterId && module.chapters.length > 0) {
+      setActiveChapterId(module.chapters[0].id);
+    }
+  }, [user, authLoading, router, module, activeChapterId]);
 
   if (!module) {
     return (
@@ -74,7 +79,7 @@ export default function ModuleDetailPage() {
             onClick={() => router.push('/dashboard')}
             className="group text-[10px] font-black uppercase tracking-widest hover:text-primary transition-all p-0 flex items-center gap-2"
           >
-            <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Voltar
+            <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Voltar ao Painel
           </Button>
         </div>
         
@@ -118,7 +123,7 @@ export default function ModuleDetailPage() {
                     <Activity className="text-primary w-8 h-8" />
                  </div>
                  <div>
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{module.id.toUpperCase()}</span>
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Protocolo: {module.id.toUpperCase()}</span>
                     <h1 className="text-3xl font-black font-headline italic uppercase tracking-tighter leading-tight text-white">{module.name}</h1>
                  </div>
               </div>
@@ -143,9 +148,9 @@ export default function ModuleDetailPage() {
                 )}
               >
                 {isCompleted ? (
-                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Protocolo Validado</span>
+                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Treino Concluído</span>
                 ) : (
-                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Concluir Aula</span>
+                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Marcar como Concluído</span>
                 )}
               </Button>
 
@@ -198,14 +203,13 @@ export default function ModuleDetailPage() {
               <div className="relative flex flex-col gap-8 pb-4">
                 <div className="absolute left-[13px] top-4 bottom-4 w-[2px] bg-white/5" />
 
-                {MODULES.map((m) => {
-                  const isCurrent = m.id === moduleId;
-                  const isMCompleted = completedModuleIds.includes(m.id);
+                {module.chapters.map((chapter) => {
+                  const isCurrent = chapter.id === activeChapterId;
                   
                   return (
                     <div 
-                      key={m.id} 
-                      onClick={() => router.push(`/modules/${m.id}`)}
+                      key={chapter.id} 
+                      onClick={() => setActiveChapterId(chapter.id)}
                       className={cn(
                         "relative flex items-center justify-between gap-4 group cursor-pointer transition-all",
                         isCurrent && "scale-[1.05]"
@@ -214,23 +218,17 @@ export default function ModuleDetailPage() {
                       <div className="flex items-center gap-5 flex-grow min-w-0">
                         <div className={cn(
                           "relative z-10 w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-500",
-                          isMCompleted 
-                            ? "bg-primary border-primary shadow-[0_0_10px_rgba(225,29,46,0.5)]" 
-                            : (isCurrent 
-                                ? "bg-background border-primary shadow-[0_0_20px_rgba(225,29,46,0.8)]" 
-                                : "bg-black/60 border-white/10 group-hover:border-white/30")
+                          isCurrent 
+                            ? "bg-background border-primary shadow-[0_0_20px_rgba(225,29,46,0.8)]" 
+                            : "bg-black/60 border-white/10 group-hover:border-white/30"
                         )}>
-                           {isMCompleted ? (
-                             <CheckCircle2 className="w-4 h-4 text-white" />
-                           ) : (
-                             <div className={cn("w-2 h-2 rounded-full", isCurrent ? "bg-primary animate-pulse shadow-[0_0_10px_#E11D2E]" : "bg-white/20")} />
-                           )}
+                          <div className={cn("w-2 h-2 rounded-full", isCurrent ? "bg-primary animate-pulse shadow-[0_0_10px_#E11D2E]" : "bg-white/20")} />
                         </div>
                         <span className={cn(
                           "text-[12px] font-black uppercase italic tracking-tighter truncate leading-tight transition-all duration-300",
                           isCurrent ? "text-primary translate-x-1" : "text-white/40 group-hover:text-white/80"
                         )}>
-                          {m.name}
+                          {chapter.title}
                         </span>
                       </div>
                       <div className={cn(
@@ -244,14 +242,22 @@ export default function ModuleDetailPage() {
                 })}
               </div>
 
-              <div className="p-6 rounded-3xl bg-primary/5 border border-primary/10 flex items-center gap-4 group hover:bg-primary/10 transition-colors">
-                 <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center">
-                    <Activity className="w-6 h-6 text-primary" />
-                 </div>
-                 <div>
-                    <p className="text-[11px] font-black uppercase text-white italic">Status Geral</p>
-                    <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{progressPercent === 100 ? 'Protocolo Concluído' : 'Em Evolução'}</p>
-                 </div>
+              <div className="pt-6 border-t border-white/5">
+                <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-4 flex items-center gap-2">
+                  <Layers className="w-3 h-3" /> Outros Protocolos
+                </p>
+                <div className="flex flex-col gap-2">
+                  {MODULES.filter(m => m.id !== moduleId).map(other => (
+                    <Button
+                      key={other.id}
+                      variant="ghost"
+                      onClick={() => router.push(`/modules/${other.id}`)}
+                      className="justify-start h-10 px-4 rounded-xl text-[10px] font-bold uppercase tracking-tight text-white/40 hover:text-white hover:bg-white/5"
+                    >
+                      {other.name}
+                    </Button>
+                  ))}
+                </div>
               </div>
            </div>
         </div>
