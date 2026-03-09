@@ -216,7 +216,7 @@ export default function ModuleDetailPage() {
               {module.downloadUrl && (
                 <div className="mt-8 flex flex-col items-center gap-5 pb-4 relative z-10">
                   <div className="text-center space-y-2">
-                    <h2 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolo de Treinamento</h2>
+                    <h2 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Módulo de Treinamento</h2>
                     <p className="text-muted-foreground uppercase tracking-[0.3em] text-[10px] font-black italic">Material Didático Exclusivo • Download PDF</p>
                   </div>
 
@@ -243,7 +243,7 @@ export default function ModuleDetailPage() {
                     <Activity className="text-primary w-6 h-6" />
                  </div>
                  <div>
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Protocolo: {module.id.toUpperCase()}</span>
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Módulo: {module.id.toUpperCase()}</span>
                     <h1 className="text-2xl font-black font-headline italic uppercase tracking-tighter leading-tight text-white">{module.name}</h1>
                  </div>
               </div>
@@ -326,7 +326,7 @@ export default function ModuleDetailPage() {
                     </div>
                   </div>
                   <Textarea 
-                    placeholder="Feedback do protocolo..."
+                    placeholder="Feedback do módulo..."
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     className="bg-black/40 border-white/5 focus:border-primary/50 rounded-xl min-h-[100px] text-sm text-white p-4"
@@ -397,7 +397,7 @@ export default function ModuleDetailPage() {
 
               <div className="pt-6 border-t border-white/5">
                 <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-4 flex items-center gap-2">
-                  <Layers className="w-3 h-3" /> Outros Protocolos
+                  <Layers className="w-3 h-3" /> Outros Módulos
                 </p>
                 <div className="flex flex-col gap-1">
                   {MODULES.filter(m => m.id !== moduleId).slice(0, 3).map(other => (

@@ -207,11 +207,11 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Main Protocols Section */}
+          {/* Main Modules Section */}
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-8">
               <Zap className="text-primary w-6 h-6" />
-              <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolos de Elite</h3>
+              <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Módulos de Elite</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {mainModules.map((module, index) => (
