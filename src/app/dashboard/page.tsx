@@ -31,7 +31,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
-  const { completedModules = [], loading: progressLoading } = useProgress();
+  const { completedModules = [], moduleProgressData = {}, loading: progressLoading } = useProgress();
   const router = useRouter();
   const [isExiting, setIsExiting] = useState(false);
 
@@ -48,13 +48,16 @@ export default function DashboardPage() {
     }, 1500);
   };
 
-  // Performance Optimization: Memoize progress calculations
-  const { completedCount, progressPercentage } = useMemo(() => {
-    const total = MODULES.length;
-    const count = completedModules.length;
-    const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
-    return { completedCount: count, progressPercentage: percentage };
-  }, [completedModules]);
+  // Performance Optimization: Memoize progress calculations based on chapters
+  const { progressPercentage } = useMemo(() => {
+    const totalChapters = MODULES.reduce((acc, m) => acc + (m.chapters?.length || 0), 0);
+    const completedChaptersCount = Object.values(moduleProgressData).reduce(
+      (acc, p) => acc + (p.completedChapters?.length || 0), 
+      0
+    );
+    const percentage = totalChapters > 0 ? Math.round((completedChaptersCount / totalChapters) * 100) : 0;
+    return { progressPercentage: percentage };
+  }, [moduleProgressData]);
 
   // Performance Optimization: Create a fast lookup map for images
   const imageMap = useMemo(() => {
@@ -183,7 +186,7 @@ export default function DashboardPage() {
               </div>
               <div className="text-left md:text-right">
                 <span className="text-5xl font-black font-headline text-primary">{progressPercentage}%</span>
-                <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Protocolos Concluídos</p>
+                <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Capítulos Concluídos</p>
               </div>
             </div>
             <div className="h-3 w-full bg-white/5 rounded-full overflow-hidden border border-white/10 p-0.5">
