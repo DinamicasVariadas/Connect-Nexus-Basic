@@ -6,7 +6,6 @@ import { useProgress } from '@/hooks/use-progress';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, useMemo } from 'react';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
-import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
 import { 
   LogOut, 
@@ -154,10 +153,6 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="flex items-center gap-6">
-            <div className="hidden lg:block">
-              <AiSuggestion completedModules={completedModules} />
-            </div>
-            
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <div className="w-12 h-12 rounded-full border-2 border-primary/30 p-0.5 cursor-pointer hover:border-primary transition-colors group">
@@ -191,10 +186,6 @@ export default function DashboardPage() {
         </header>
 
         <div className="px-8 md:px-16 max-w-7xl mx-auto w-full pb-16">
-          <div className="lg:hidden mb-8">
-            <AiSuggestion completedModules={completedModules} />
-          </div>
-
           <div className="mb-16 relative glass-morphism p-8 rounded-3xl border border-white/5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
               <div>
