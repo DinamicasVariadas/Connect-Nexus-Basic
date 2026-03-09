@@ -13,10 +13,10 @@ import { z } from 'genkit';
 
 const ALL_MODULE_NAMES = [
   '+70 Dinâmicas de Vôlei',
-  'Tática de Jogo Avançada',
-  'Execução Técnica Elite',
-  'Análise de Performance',
-  'Vôlei Pro Experience',
+  '40 Dinâmicas de vôlei de areia',
+  'Plano Semanal de Treinos',
+  'Guia de Correções Rápidas',
+  'Combinações Estratégicas',
 ];
 
 const AISuggestNextModuleInputSchema = z.object({
@@ -60,8 +60,8 @@ Provide the suggested module name and a brief reason for your recommendation in 
 
 Example Output:
 {
-  "suggestedModuleName": "Tática de Jogo Avançada",
-  "reason": "Como você já dominou as mais de 70 dinâmicas, o próximo passo lógico é aplicar essas habilidades em cenários táticos complexos."
+  "suggestedModuleName": "Plano Semanal de Treinos",
+  "reason": "Como você já dominou as mais de 70 dinâmicas, o próximo passo lógico é organizar seus treinos semanais com modelos prontos para aplicar esse conhecimento."
 }`,
 });
 

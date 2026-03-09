@@ -15,21 +15,21 @@
     },
     {
       "id": "module-implementation",
-      "description": "Execução Técnica Elite",
-      "imageUrl": "https://picsum.photos/seed/volleyball-technique/600/400",
-      "imageHint": "athlete spike"
+      "description": "Plano Semanal de Treinos",
+      "imageUrl": "https://picsum.photos/seed/volleyball-plan/600/400",
+      "imageHint": "training plan"
     },
     {
       "id": "module-tests",
-      "description": "Análise de Performance",
-      "imageUrl": "https://picsum.photos/seed/volleyball-data/600/400",
-      "imageHint": "data analysis"
+      "description": "Guia de Correções Rápidas",
+      "imageUrl": "https://picsum.photos/seed/volleyball-fix/600/400",
+      "imageHint": "quick corrections"
     },
     {
       "id": "module-scale",
-      "description": "Vôlei Pro Experience",
-      "imageUrl": "https://picsum.photos/seed/volleyball-pro/600/400",
-      "imageHint": "volleyball championship"
+      "description": "Combinações Estratégicas",
+      "imageUrl": "https://picsum.photos/seed/volleyball-tactics/600/400",
+      "imageHint": "strategic combinations"
     }
   ]
 }
