@@ -81,7 +81,6 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
-      {/* Glow ambiente sutil no dashboard */}
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-primary/5 blur-[120px] pointer-events-none z-0" />
 
       {isExiting && (
@@ -101,7 +100,6 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Top Premium Navigation Bar */}
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-6 animate-in slide-in-from-top-4 duration-700">
         <div className="flex items-center">
           <h1 className="text-xl font-black font-headline italic uppercase tracking-tighter text-white">
