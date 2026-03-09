@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button';
 import { 
   ChevronLeft, 
   CheckCircle2, 
-  Play, 
   Activity, 
   ChevronRight, 
   Star,
@@ -70,7 +69,6 @@ export default function ModuleDetailPage() {
 
   const moduleIndex = useMemo(() => MODULES.findIndex(m => m.id === moduleId), [moduleId]);
   const module = MODULES[moduleIndex];
-  const placeholder = PlaceHolderImages.find(img => img.id === module?.imageId);
   
   const progress = moduleProgressData[moduleId] || { completedChapters: [], status: 'not_started' };
   const isChapterCompleted = (chapterId: string) => progress.completedChapters.includes(chapterId);
@@ -167,22 +165,14 @@ export default function ModuleDetailPage() {
         
         <div className="flex-grow flex flex-col gap-8 lg:w-3/4 animate-in fade-in slide-in-from-bottom-4 duration-700">
           
-          <div className="relative aspect-video w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl group cursor-pointer bg-black/40">
-            <Image 
-              src={placeholder?.imageUrl || "https://placehold.co/1200x800/262323/white?text=Training"} 
-              alt={module.name} 
-              fill 
-              className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80"
-              priority
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-               <div className="flex flex-col items-center gap-4 text-center">
-                 <div className="w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)] group-hover:scale-110 transition-transform">
-                   <Play className="w-10 h-10 fill-white ml-2" />
-                 </div>
-                 <h2 className="text-4xl font-black font-headline italic uppercase tracking-tighter drop-shadow-lg text-white">Iniciar Aula</h2>
-               </div>
-            </div>
+          <div className="w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-black/40">
+            <iframe 
+              src="https://drive.google.com/file/d/1_F1N2y9wSWVmlO3d7mC4Zr0pTEKQViyb/preview" 
+              width="100%" 
+              height="600"
+              className="border-none"
+              allow="autoplay"
+            ></iframe>
           </div>
 
           <div className="space-y-6">
@@ -248,7 +238,6 @@ export default function ModuleDetailPage() {
               </div>
             </div>
 
-            {/* Seção de Avaliação e Comentários */}
             <div className="mt-16 space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
                <div className="flex items-center gap-3">
                   <MessageSquare className="text-primary w-6 h-6" />
