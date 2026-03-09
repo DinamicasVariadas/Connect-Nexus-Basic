@@ -144,12 +144,12 @@ export default function ModuleDetailPage() {
       <main className="relative z-10 flex-1 flex flex-col lg:flex-row p-6 md:p-8 gap-8 max-w-[1600px] mx-auto w-full">
         
         <div className="flex-grow flex flex-col gap-8 lg:w-3/4 animate-in fade-in duration-500">
-          <div className="w-full aspect-video rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-black/40">
+          <div className="w-full min-h-[500px] lg:min-h-[900px] rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-black/40">
             <iframe 
-              src="https://drive.google.com/file/d/1_F1N2y9wSWVmlO3d7mC4Zr0pTEKQViyb/preview" 
+              src="https://drive.google.com/file/d/1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid/preview" 
               width="100%" 
-              height="100%"
-              className="border-none"
+              height="900"
+              className="border-none w-full"
               allow="autoplay"
               loading="lazy"
             ></iframe>
