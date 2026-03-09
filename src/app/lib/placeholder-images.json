@@ -16,19 +16,19 @@
     {
       "id": "module-implementation",
       "description": "Plano Semanal de Treinos",
-      "imageUrl": "https://picsum.photos/seed/volleyball-plan/600/400",
+      "imageUrl": "https://i.imgur.com/nJo4HKB.png",
       "imageHint": "training plan"
     },
     {
       "id": "module-tests",
       "description": "Guia de Correções Rápidas",
-      "imageUrl": "https://picsum.photos/seed/volleyball-fix/600/400",
+      "imageUrl": "https://i.imgur.com/bjtDCi7.png",
       "imageHint": "quick corrections"
     },
     {
       "id": "module-scale",
       "description": "Combinações Estratégicas",
-      "imageUrl": "https://picsum.photos/seed/volleyball-tactics/600/400",
+      "imageUrl": "https://i.imgur.com/fACTpgy.png",
       "imageHint": "strategic combinations"
     }
   ]
