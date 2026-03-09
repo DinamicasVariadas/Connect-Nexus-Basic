@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -10,12 +11,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Activity } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isWelcomeBack, setIsWelcomeBack] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -24,20 +26,37 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push('/dashboard');
+      setIsWelcomeBack(true);
+      setTimeout(() => {
+        router.push('/dashboard');
+      }, 2000);
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Erro de Autenticação",
         description: "Credenciais inválidas para o sistema de alta performance.",
       });
-    } finally {
       setLoading(false);
     }
   };
 
   return (
     <div className="relative min-h-screen bg-background flex flex-col items-center justify-center p-6 overflow-hidden">
+      {/* Tela de Bem-vindo de Volta (Overlay) */}
+      {isWelcomeBack && (
+        <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500">
+          <div className="flex flex-col items-center gap-6 text-center px-6">
+            <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)] animate-bounce">
+              <Activity className="text-white w-10 h-10" />
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-5xl md:text-6xl font-black font-headline italic uppercase tracking-tighter text-white">Bem-vindo de Volta!</h2>
+              <p className="text-muted-foreground uppercase tracking-[0.3em] text-xs md:text-sm font-bold">Sincronizando seus protocolos de treinamento.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Luz ambiente sutil no topo */}
       <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       
