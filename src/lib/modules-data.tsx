@@ -15,6 +15,8 @@ export interface ModuleData {
   icon: React.ReactNode;
   content: string;
   chapters: Chapter[];
+  videoUrl?: string;
+  downloadUrl?: string;
 }
 
 export const MODULES: ModuleData[] = [
@@ -24,6 +26,8 @@ export const MODULES: ModuleData[] = [
     description: 'O guia definitivo com mais de 70 dinâmicas práticas para transformar seus treinos e elevar o desempenho da sua equipe.',
     imageId: 'module-intro',
     icon: <Zap className="w-5 h-5" />,
+    videoUrl: 'https://drive.google.com/file/d/1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid/preview',
+    downloadUrl: 'https://drive.google.com/uc?export=download&id=1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid',
     content: 'Neste módulo, você aprenderá as fundamentações táticas e dinâmicas de grupo que compõem o arsenal de um técnico de elite. Focaremos em exercícios de aquecimento técnico, transição rápida e sistemas defensivos complexos.',
     chapters: [
       { id: 'introducao', title: 'Introdução' },
@@ -42,6 +46,8 @@ export const MODULES: ModuleData[] = [
     description: 'Domine as areias com 40 dinâmicas exclusivas focadas em técnica, condicionamento e estratégia para o vôlei de praia profissional.',
     imageId: 'module-strategies',
     icon: <Waves className="w-5 h-5" />,
+    videoUrl: 'https://drive.google.com/file/d/1NpoKTnCdGXp_5hwlSLvJRC7Fryvr9Bit/preview',
+    downloadUrl: 'https://drive.google.com/uc?export=download&id=1NpoKTnCdGXp_5hwlSLvJRC7Fryvr9Bit',
     content: 'O vôlei de praia exige uma biomecânica específica. Aqui exploramos o controle de vento, a leitura de areia profunda e as 40 variações de ataque e defesa exclusivas para duplas.',
     chapters: [
       { id: 'fundamentos-areia', title: 'Fundamentos na Areia' },
