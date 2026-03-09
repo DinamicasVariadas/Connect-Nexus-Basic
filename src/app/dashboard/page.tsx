@@ -8,50 +8,13 @@ import { useEffect, useState } from 'react';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { AiSuggestion } from '@/components/dashboard/AiSuggestion';
 import { Button } from '@/components/ui/button';
-import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Activity, Trophy, Flame, Waves } from 'lucide-react';
+import { LogOut, LayoutDashboard, Settings, User as UserIcon, Zap, Target, Activity } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const MODULES = [
-  { 
-    id: 'intro', 
-    name: '+70 Dinâmicas de Vôlei', 
-    description: 'O guia definitivo com mais de 70 dinâmicas práticas para transformar seus treinos e elevar o desempenho da sua equipe.',
-    imageId: 'module-intro',
-    icon: <Zap className="w-5 h-5" />
-  },
-  { 
-    id: 'strat', 
-    name: '40 Dinâmicas de vôlei de areia', 
-    description: 'Domine as areias com 40 dinâmicas exclusivas focadas em técnica, condicionamento e estratégia para o vôlei de praia profissional.',
-    imageId: 'module-strategies',
-    icon: <Waves className="w-5 h-5" />
-  },
-  { 
-    id: 'impl', 
-    name: 'Execução Técnica Elite', 
-    description: 'Treinamento prático focado na precisão biomecânica do saque, manchete e ataque profissional.',
-    imageId: 'module-implementation',
-    icon: <Activity className="w-5 h-5" />
-  },
-  { 
-    id: 'test', 
-    name: 'Análise de Performance', 
-    description: 'Monitore o progresso técnico com métricas reais de desempenho e análise de scout profissional.',
-    imageId: 'module-tests',
-    icon: <Flame className="w-5 h-5" />
-  },
-  { 
-    id: 'scale', 
-    name: 'Vôlei Pro Experience', 
-    description: 'Como elevar sua mentalidade para o profissionalismo e manter a constância em alto nível.',
-    imageId: 'module-scale',
-    icon: <Trophy className="w-5 h-5" />
-  }
-];
+import { MODULES } from '@/lib/modules-data';
 
 export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
-  const { completedModules, markAsComplete, loading: progressLoading } = useProgress();
+  const { completedModules, loading: progressLoading } = useProgress();
   const router = useRouter();
   const [isExiting, setIsExiting] = useState(false);
 
@@ -72,7 +35,7 @@ export default function DashboardPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-1 w-16 bg-primary animate-pulse rounded-full" />
+          <div className="w-16 h-1 bg-primary animate-pulse rounded-full" />
           <p className="text-muted-foreground font-headline animate-pulse">Sincronizando Performance...</p>
         </div>
       </div>
@@ -188,11 +151,11 @@ export default function DashboardPage() {
               return (
                 <div key={module.id} className="animate-in fade-in slide-in-from-bottom-8 duration-700" style={{ animationDelay: `${index * 150}ms` }}>
                   <ModuleCard 
+                    id={module.id}
                     title={module.name}
                     description={module.description}
                     imageUrl={placeholder?.imageUrl || "https://placehold.co/600x400/262323/white?text=Module"}
                     isCompleted={completedModules.includes(module.name)}
-                    onComplete={() => markAsComplete(module.name)}
                   />
                 </div>
               );

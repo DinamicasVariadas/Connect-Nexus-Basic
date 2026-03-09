@@ -6,23 +6,26 @@ import { CheckCircle2, ChevronRight, Activity } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 interface ModuleCardProps {
+  id: string;
   title: string;
   description: string;
   imageUrl: string;
   isCompleted: boolean;
-  onComplete: () => void;
 }
 
-export function ModuleCard({ title, description, imageUrl, isCompleted, onComplete }: ModuleCardProps) {
+export function ModuleCard({ id, title, description, imageUrl, isCompleted }: ModuleCardProps) {
+  const router = useRouter();
+
   return (
     <Card className={cn(
-      "group relative overflow-hidden transition-all duration-500 hover:scale-[1.02] glass-morphism border-white/10 hover:border-primary/50 shadow-2xl rounded-3xl",
+      "group relative flex flex-col h-full overflow-hidden transition-all duration-500 hover:scale-[1.02] glass-morphism border-white/10 hover:border-primary/50 shadow-2xl rounded-3xl",
       isCompleted && "border-primary/40 bg-primary/5"
     )}>
       {/* Top Image Area */}
-      <div className="relative h-64 w-full overflow-hidden">
+      <div className="relative h-64 w-full overflow-hidden shrink-0">
         <Image 
           src={imageUrl} 
           alt={title} 
@@ -49,13 +52,13 @@ export function ModuleCard({ title, description, imageUrl, isCompleted, onComple
 
       {/* Content Area */}
       <CardHeader className="relative z-10 pt-8 px-8">
-        <CardTitle className="font-headline text-3xl font-black italic text-white group-hover:text-primary transition-colors uppercase tracking-tighter leading-[1.1]">
+        <CardTitle className="font-headline text-2xl font-black italic text-white group-hover:text-primary transition-colors uppercase tracking-tighter leading-[1.1]">
           {title}
         </CardTitle>
       </CardHeader>
 
-      <CardContent className="relative z-10 px-8 pb-8">
-        <p className="text-muted-foreground text-sm leading-relaxed font-medium">
+      <CardContent className="relative z-10 px-8 pb-8 flex-grow">
+        <p className="text-muted-foreground text-sm leading-relaxed font-medium line-clamp-3">
           {description}
         </p>
       </CardContent>
@@ -63,21 +66,16 @@ export function ModuleCard({ title, description, imageUrl, isCompleted, onComple
       {/* Footer Area with Red High-Performance Button */}
       <CardFooter className="relative z-10 p-8 pt-0 mt-auto">
         <Button 
-          variant={isCompleted ? "secondary" : "default"} 
+          variant="default" 
           className={cn(
             "w-full h-14 rounded-2xl font-headline uppercase font-black italic tracking-wider transition-all duration-500 text-lg",
-            !isCompleted 
-              ? "bg-primary hover:bg-primary/90 text-white shadow-[0_8px_20px_rgba(225,29,46,0.3)] hover:shadow-[0_12px_25px_rgba(225,29,46,0.5)] hover:translate-y-[-2px]" 
-              : "bg-white/5 border border-white/10 text-muted-foreground opacity-70"
+            "bg-primary hover:bg-primary/90 text-white shadow-[0_8px_20px_rgba(225,29,46,0.3)] hover:shadow-[0_12px_25px_rgba(225,29,46,0.5)] hover:translate-y-[-2px]" 
           )}
-          onClick={onComplete}
-          disabled={isCompleted}
+          onClick={() => router.push(`/modules/${id}`)}
         >
-          {isCompleted ? "Protocolo Concluído" : (
-            <span className="flex items-center gap-2">
-              Iniciar Treino <ChevronRight className="w-5 h-5" />
-            </span>
-          )}
+          <span className="flex items-center gap-2">
+            {isCompleted ? "Rever Treino" : "Iniciar Treino"} <ChevronRight className="w-5 h-5" />
+          </span>
         </Button>
       </CardFooter>
       
