@@ -27,27 +27,27 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 const FAKE_TESTIMONIALS = [
   {
     id: '1',
-    user: 'Coach Ricardo',
-    role: 'Técnico de Base',
-    content: 'Este capítulo mudou minha percepção sobre o tempo de bola. Sensacional!',
+    user: 'Marcos Silva',
+    role: 'Técnico de Vôlei',
+    content: 'Material muito bom. Já usei algumas dinâmicas no treino e funcionaram bem.',
     rating: 5,
-    date: 'Há 2 dias'
+    date: 'Há 1 dia'
   },
   {
     id: '2',
-    user: 'Prof. Ana Paula',
+    user: 'Juliana Ferreira',
     role: 'Coordenadora Técnica',
-    content: 'As dinâmicas são muito práticas. Apliquei hoje no treino e os atletas adoraram.',
+    content: 'Gostei bastante. As dinâmicas deixam o treino mais dinâmico.',
     rating: 5,
-    date: 'Há 5 dias'
+    date: 'Há 3 dias'
   },
   {
     id: '3',
-    user: 'Lucas Atleta Pro',
-    role: 'Ponteiro Profissional',
-    content: 'O ConnectNexus é o que faltava para elevar o nível técnico no Brasil.',
-    rating: 4,
-    date: 'Há 1 semana'
+    user: 'Lucas Martins',
+    role: 'Atleta Pro',
+    content: 'Simples e direto. Fácil de aplicar na quadra.',
+    rating: 5,
+    date: 'Há 5 dias'
   }
 ];
 
@@ -146,11 +146,9 @@ export default function ModuleDetailPage() {
       <main className="relative z-10 flex-1 flex flex-col lg:flex-row p-6 md:p-8 gap-8 max-w-[1600px] mx-auto w-full">
         
         <div className="flex-grow flex flex-col gap-8 lg:w-3/4 animate-in fade-in duration-500">
-          {/* Cockpit de Visualização e Download */}
           <div className="w-full rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-card/40 flex flex-col p-4 relative group">
             <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             
-            {/* Visualizador do Conteúdo */}
             <div className="w-full h-[600px] md:h-[800px] rounded-2xl overflow-hidden border border-white/5 bg-black/60 relative z-10">
               <iframe 
                 src="https://drive.google.com/file/d/1E99ThbMHgrS0g7okaOMdTE7lLP6nGdid/preview" 
@@ -161,7 +159,6 @@ export default function ModuleDetailPage() {
               ></iframe>
             </div>
 
-            {/* Seção de Download abaixo do visualizador */}
             <div className="mt-8 flex flex-col items-center gap-5 pb-4 relative z-10">
               <div className="text-center space-y-2">
                 <h2 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Protocolo de Treinamento</h2>
@@ -269,12 +266,15 @@ export default function ModuleDetailPage() {
                     <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold text-white/40">{t.user.charAt(0)}</div>
                     <div className="flex-grow space-y-1">
                       <div className="flex justify-between">
-                        <span className="font-black italic uppercase text-xs text-white">{t.user}</span>
+                        <div className="flex flex-col">
+                           <span className="font-black italic uppercase text-xs text-white">{t.user}</span>
+                           <span className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-tight">{t.date}</span>
+                        </div>
                         <div className="flex gap-0.5">
                           {[1,2,3,4,5].map(i => <Star key={i} className={cn("w-2.5 h-2.5", i <= t.rating ? "text-primary fill-primary" : "text-white/10")} />)}
                         </div>
                       </div>
-                      <p className="text-muted-foreground text-xs font-medium italic">"{t.content}"</p>
+                      <p className="text-muted-foreground text-xs font-medium italic">{t.content}</p>
                     </div>
                   </div>
                 ))}
