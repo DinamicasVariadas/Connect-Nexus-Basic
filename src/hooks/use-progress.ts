@@ -7,16 +7,14 @@ import {
   onSnapshot, 
   setDoc, 
   doc, 
-  getDoc,
-  serverTimestamp,
-  DocumentData 
+  serverTimestamp 
 } from 'firebase/firestore';
 import { useFirestore, useUser, useMemoFirebase } from '@/firebase';
 
 export function useProgress() {
   const { user } = useUser();
   const db = useFirestore();
-  const [completedModuleIds, setCompletedModuleIds] = useState<string[]>([]);
+  const [completedModules, setCompletedModules] = useState<string[]>([]);
   const [moduleProgressData, setModuleProgressData] = useState<Record<string, { completedChapters: string[], status: string }>>({});
   const [loading, setLoading] = useState(true);
 
@@ -28,7 +26,7 @@ export function useProgress() {
 
   useEffect(() => {
     if (!progressCollection) {
-      setCompletedModuleIds([]);
+      setCompletedModules([]);
       setModuleProgressData({});
       setLoading(false);
       return;
@@ -43,6 +41,7 @@ export function useProgress() {
 
         snapshot.docs.forEach(d => {
           const data = d.data();
+          // Um módulo é considerado completo se seu status for 'completed'
           if (data.status === 'completed') {
             completed.push(data.moduleId);
           }
@@ -52,7 +51,7 @@ export function useProgress() {
           };
         });
 
-        setCompletedModuleIds(completed);
+        setCompletedModules(completed);
         setModuleProgressData(progressMap);
         setLoading(false);
       },
@@ -86,7 +85,7 @@ export function useProgress() {
       userId: user.uid,
       moduleId: moduleId,
       completedChapters: newCompletedChapters,
-      status: 'in_progress', // We keep it in_progress unless explicitly finished or all done
+      status: 'in_progress',
       updatedAt: serverTimestamp()
     }, { merge: true });
   };
@@ -104,7 +103,7 @@ export function useProgress() {
   };
 
   return { 
-    completedModuleIds, 
+    completedModules, 
     moduleProgressData,
     toggleChapterCompletion, 
     markModuleAsComplete,

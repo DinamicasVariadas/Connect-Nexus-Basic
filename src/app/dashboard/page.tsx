@@ -14,7 +14,7 @@ import { MODULES } from '@/lib/modules-data';
 
 export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
-  const { completedModules, loading: progressLoading } = useProgress();
+  const { completedModules = [], loading: progressLoading } = useProgress();
   const router = useRouter();
   const [isExiting, setIsExiting] = useState(false);
 
@@ -41,6 +41,10 @@ export default function DashboardPage() {
       </div>
     );
   }
+
+  const totalModulesCount = MODULES.length;
+  const completedCount = completedModules.length;
+  const progressPercentage = totalModulesCount > 0 ? Math.round((completedCount / totalModulesCount) * 100) : 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
@@ -133,14 +137,14 @@ export default function DashboardPage() {
                 <p className="text-muted-foreground uppercase tracking-[0.2em] text-xs font-bold mt-2">Nível Pro em Desenvolvimento</p>
               </div>
               <div className="text-left md:text-right">
-                <span className="text-5xl font-black font-headline text-primary">{Math.round((completedModules.length / MODULES.length) * 100)}%</span>
+                <span className="text-5xl font-black font-headline text-primary">{progressPercentage}%</span>
                 <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Protocolos Concluídos</p>
               </div>
             </div>
             <div className="h-3 w-full bg-white/5 rounded-full overflow-hidden border border-white/10 p-0.5">
               <div 
                 className="h-full accent-gradient rounded-full transition-all duration-1000 ease-out shadow-[0_0_20px_rgba(225,29,46,0.6)]" 
-                style={{ width: `${(completedModules.length / MODULES.length) * 100}%` }} 
+                style={{ width: `${progressPercentage}%` }} 
               />
             </div>
           </div>
@@ -155,7 +159,7 @@ export default function DashboardPage() {
                     title={module.name}
                     description={module.description}
                     imageUrl={placeholder?.imageUrl || "https://placehold.co/600x400/262323/white?text=Module"}
-                    isCompleted={completedModules.includes(module.name)}
+                    isCompleted={completedModules.includes(module.id)}
                   />
                 </div>
               );
