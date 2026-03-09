@@ -26,11 +26,11 @@ export const MODULES: ModuleData[] = [
     icon: <Zap className="w-5 h-5" />,
     content: 'Neste módulo, você aprenderá as fundamentações táticas e dinâmicas de grupo que compõem o arsenal de um técnico de elite. Focaremos em exercícios de aquecimento técnico, transição rápida e sistemas defensivos complexos.',
     chapters: [
-      { id: 'introducao', title: 'Capítulo 1: Introdução' },
-      { id: 'passe', title: 'Capítulo 2: Passe' },
-      { id: 'ataque', title: 'Capítulo 3: Ataque' },
-      { id: 'defesa', title: 'Capítulo 4: Defesa' },
-      { id: 'bloqueio', title: 'Capítulo 5: Bloqueio' },
+      { id: 'introducao', title: 'Introdução' },
+      { id: 'passe', title: 'Passe' },
+      { id: 'ataque', title: 'Ataque' },
+      { id: 'defesa', title: 'Defesa' },
+      { id: 'bloqueio', title: 'Bloqueio' },
     ]
   },
   { 
@@ -41,10 +41,10 @@ export const MODULES: ModuleData[] = [
     icon: <Waves className="w-5 h-5" />,
     content: 'O vôlei de praia exige uma biomecânica específica. Aqui exploramos o controle de vento, a leitura de areia profunda e as 40 variações de ataque e defesa exclusivas para duplas.',
     chapters: [
-      { id: 'fundamentos-areia', title: 'Capítulo 1: Fundamentos na Areia' },
-      { id: 'movimentacao', title: 'Capítulo 2: Movimentação em Duplas' },
-      { id: 'estrategia-vento', title: 'Capítulo 3: Estratégias de Vento' },
-      { id: 'finalizacao', title: 'Capítulo 4: Finalização Pro' },
+      { id: 'fundamentos-areia', title: 'Fundamentos na Areia' },
+      { id: 'movimentacao', title: 'Movimentação em Duplas' },
+      { id: 'estrategia-vento', title: 'Estratégias de Vento' },
+      { id: 'finalizacao', title: 'Finalização Pro' },
     ]
   },
   { 
@@ -55,9 +55,9 @@ export const MODULES: ModuleData[] = [
     icon: <Activity className="w-5 h-5" />,
     content: 'A perfeição está nos detalhes. Analisaremos frame a frame a biomecânica do saque viagem e a angulação ideal da manchete para recepções de alta velocidade.',
     chapters: [
-      { id: 'biomecanica', title: 'Capítulo 1: Análise Biomecânica' },
-      { id: 'explosao', title: 'Capítulo 2: Treino de Explosão' },
-      { id: 'precisao', title: 'Capítulo 3: Precisão de Impacto' },
+      { id: 'biomecanica', title: 'Análise Biomecânica' },
+      { id: 'explosao', title: 'Treino de Explosão' },
+      { id: 'precisao', title: 'Precisão de Impacto' },
     ]
   },
   { 
@@ -68,9 +68,9 @@ export const MODULES: ModuleData[] = [
     icon: <Flame className="w-5 h-5" />,
     content: 'Aprenda a ler as estatísticas de scout como um profissional. Identifique padrões de jogo adversários e otimize a distribuição de levantamento da sua equipe.',
     chapters: [
-      { id: 'coleta-dados', title: 'Capítulo 1: Coleta de Dados' },
-      { id: 'leitura-scout', title: 'Capítulo 2: Leitura de Scout' },
-      { id: 'ajuste-tatico', title: 'Capítulo 3: Ajuste Tático' },
+      { id: 'coleta-dados', title: 'Coleta de Dados' },
+      { id: 'leitura-scout', title: 'Leitura de Scout' },
+      { id: 'ajuste-tatico', title: 'Ajuste Tático' },
     ]
   },
   { 
@@ -81,9 +81,9 @@ export const MODULES: ModuleData[] = [
     icon: <Trophy className="w-5 h-5" />,
     content: 'O jogo mental é 90% do sucesso no alto rendimento. Desenvolva resiliência sob pressão e estratégias de recuperação psicológica entre sets.',
     chapters: [
-      { id: 'mindset', title: 'Capítulo 1: Mindset de Elite' },
-      { id: 'resiliencia', title: 'Capítulo 2: Resiliência em Jogo' },
-      { id: 'lideranca', title: 'Capítulo 3: Liderança e Equipe' },
+      { id: 'mindset', title: 'Mindset de Elite' },
+      { id: 'resiliencia', title: 'Resiliência em Jogo' },
+      { id: 'lideranca', title: 'Liderança e Equipe' },
     ]
   }
 ];

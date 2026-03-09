@@ -346,7 +346,7 @@ export default function ModuleDetailPage() {
               <div className="relative flex flex-col gap-8 pb-4">
                 <div className="absolute left-[13px] top-4 bottom-4 w-[2px] bg-white/5" />
 
-                {module.chapters.map((chapter) => {
+                {module.chapters.map((chapter, index) => {
                   const isCurrent = chapter.id === activeChapterId;
                   const isCompleted = isChapterCompleted(chapter.id);
                   
@@ -381,7 +381,7 @@ export default function ModuleDetailPage() {
                           "text-[12px] font-black uppercase italic tracking-tighter truncate leading-tight transition-all duration-300",
                           isCurrent ? "text-primary translate-x-1" : isCompleted ? "text-white/80" : "text-white/40 group-hover:text-white/80"
                         )}>
-                          {chapter.title}
+                          {index + 1}. {chapter.title}
                         </span>
                       </div>
                       <div className={cn(
