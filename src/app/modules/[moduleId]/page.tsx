@@ -14,23 +14,33 @@ import {
   Activity, 
   ChevronRight, 
   Star,
-  Layers
+  Layers,
+  Circle
 } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useEffect, useMemo, useState } from 'react';
 
 export default function ModuleDetailPage() {
-  const { moduleId } = useParams();
+  const { moduleId } = useParams() as { moduleId: string };
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  const { completedModuleIds, markAsComplete, loading: progressLoading } = useProgress();
+  const { 
+    moduleProgressData, 
+    toggleChapterCompletion, 
+    markModuleAsComplete, 
+    loading: progressLoading 
+  } = useProgress();
+  
   const [activeChapterId, setActiveChapterId] = useState<string | null>(null);
 
   const moduleIndex = useMemo(() => MODULES.findIndex(m => m.id === moduleId), [moduleId]);
   const module = MODULES[moduleIndex];
   const placeholder = PlaceHolderImages.find(img => img.id === module?.imageId);
-  const isCompleted = module ? completedModuleIds.includes(module.id) : false;
+  
+  const progress = moduleProgressData[moduleId] || { completedChapters: [], status: 'not_started' };
+  const isChapterCompleted = (chapterId: string) => progress.completedChapters.includes(chapterId);
+  const isModuleCompleted = progress.status === 'completed';
 
   // Encontrar o índice do capítulo atual
   const currentChapterIndex = useMemo(() => {
@@ -69,7 +79,9 @@ export default function ModuleDetailPage() {
     );
   }
 
-  const progressPercent = Math.round((completedModuleIds.length / MODULES.length) * 100);
+  const progressPercent = module.chapters.length > 0 
+    ? Math.round((progress.completedChapters.length / module.chapters.length) * 100)
+    : 0;
 
   const handlePrevChapter = () => {
     if (currentChapterIndex > 0) {
@@ -80,6 +92,12 @@ export default function ModuleDetailPage() {
   const handleNextChapter = () => {
     if (currentChapterIndex < module.chapters.length - 1) {
       setActiveChapterId(module.chapters[currentChapterIndex + 1].id);
+    }
+  };
+
+  const handleToggleChapter = () => {
+    if (activeChapterId) {
+      toggleChapterCompletion(moduleId, activeChapterId);
     }
   };
 
@@ -148,27 +166,29 @@ export default function ModuleDetailPage() {
             </div>
 
             <div className="text-muted-foreground text-lg leading-relaxed font-medium max-w-4xl border-l-2 border-primary/20 pl-6">
-               <div className="mb-4 text-white font-black italic uppercase tracking-tight">
-                 Capítulo Atual: {module.chapters[currentChapterIndex]?.title}
+               <div className="mb-4 text-white font-black italic uppercase tracking-tight flex items-center gap-2">
+                 Capítulo {currentChapterIndex + 1}: {module.chapters[currentChapterIndex]?.title}
+                 {activeChapterId && isChapterCompleted(activeChapterId) && (
+                   <CheckCircle2 className="w-5 h-5 text-green-500" />
+                 )}
                </div>
                {module.content}
             </div>
 
             <div className="pt-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/5">
               <Button 
-                onClick={() => markAsComplete(module.id)}
-                disabled={isCompleted}
+                onClick={handleToggleChapter}
                 className={cn(
                   "h-14 px-10 rounded-2xl font-headline uppercase font-black italic text-lg transition-all duration-500",
-                  isCompleted 
-                    ? "bg-green-600/20 text-green-500 border border-green-500/30" 
+                  activeChapterId && isChapterCompleted(activeChapterId)
+                    ? "bg-green-600/20 text-green-500 border border-green-500/30 hover:bg-green-600/30" 
                     : "bg-primary hover:bg-primary/90 text-white shadow-[0_8px_32px_rgba(225,29,46,0.4)]"
                 )}
               >
-                {isCompleted ? (
-                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Treino Concluído</span>
+                {activeChapterId && isChapterCompleted(activeChapterId) ? (
+                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Capítulo Concluído</span>
                 ) : (
-                  <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Marcar como Concluído</span>
+                  <span className="flex items-center gap-3"><Circle className="w-5 h-5" /> Concluir Capítulo</span>
                 )}
               </Button>
 
@@ -223,6 +243,7 @@ export default function ModuleDetailPage() {
 
                 {module.chapters.map((chapter) => {
                   const isCurrent = chapter.id === activeChapterId;
+                  const isCompleted = isChapterCompleted(chapter.id);
                   
                   return (
                     <div 
@@ -238,13 +259,19 @@ export default function ModuleDetailPage() {
                           "relative z-10 w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-500",
                           isCurrent 
                             ? "bg-background border-primary shadow-[0_0_20px_rgba(225,29,46,0.8)]" 
-                            : "bg-black/60 border-white/10 group-hover:border-white/30"
+                            : isCompleted 
+                              ? "bg-green-600/20 border-green-500"
+                              : "bg-black/60 border-white/10 group-hover:border-white/30"
                         )}>
-                          <div className={cn("w-2 h-2 rounded-full", isCurrent ? "bg-primary animate-pulse shadow-[0_0_10px_#E11D2E]" : "bg-white/20")} />
+                          {isCompleted ? (
+                            <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          ) : (
+                            <div className={cn("w-2 h-2 rounded-full", isCurrent ? "bg-primary animate-pulse shadow-[0_0_10px_#E11D2E]" : "bg-white/20")} />
+                          )}
                         </div>
                         <span className={cn(
                           "text-[12px] font-black uppercase italic tracking-tighter truncate leading-tight transition-all duration-300",
-                          isCurrent ? "text-primary translate-x-1" : "text-white/40 group-hover:text-white/80"
+                          isCurrent ? "text-primary translate-x-1" : isCompleted ? "text-white/80" : "text-white/40 group-hover:text-white/80"
                         )}>
                           {chapter.title}
                         </span>

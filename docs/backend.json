@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "UserProfile": {
@@ -76,32 +77,40 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserModuleProgress",
       "type": "object",
-      "description": "Tracks the progress of a specific user on a particular learning module.",
+      "description": "Tracks the progress of a specific user on a particular learning module, including individual chapter completion.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the UserModuleProgress entity."
+          "description": "Unique identifier for the UserModuleProgress entity (usually same as moduleId)."
         },
         "userId": {
           "type": "string",
-          "description": "Reference to the UserProfile entity. (Relationship: UserProfile 1:N UserModuleProgress)"
+          "description": "Reference to the UserProfile entity."
         },
         "moduleId": {
           "type": "string",
-          "description": "Reference to the Module entity. (Relationship: Module 1:N UserModuleProgress)"
+          "description": "Reference to the Module entity."
         },
         "status": {
           "type": "string",
-          "description": "The current progress status of the module for the user (e.g., 'not_started', 'in_progress', 'completed')."
+          "description": "The overall status (e.g., 'not_started', 'in_progress', 'completed').",
+          "enum": ["not_started", "in_progress", "completed"]
+        },
+        "completedChapters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of chapter IDs that the user has completed within this module."
         },
         "startedAt": {
           "type": "string",
-          "description": "Timestamp when the user first started this module.",
           "format": "date-time"
         },
         "completedAt": {
           "type": "string",
-          "description": "Timestamp when the user completed this module.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
           "format": "date-time"
         }
       },
@@ -128,13 +137,7 @@
           "schema": {
             "$ref": "#/backend/entities/UserProfile"
           },
-          "description": "Stores individual user profile information. The document ID is the Firebase Auth UID. Supports direct path-based ownership for secure access.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique Firebase Authentication UID of the user."
-            }
-          ]
+          "description": "Stores individual user profile information."
         }
       },
       {
@@ -144,36 +147,19 @@
           "schema": {
             "$ref": "#/backend/entities/Module"
           },
-          "description": "Contains definitions and metadata for all learning modules available in the application. Globally readable by authenticated users.",
-          "params": [
-            {
-              "name": "moduleId",
-              "description": "The unique identifier for a specific learning module."
-            }
-          ]
+          "description": "Contains definitions for all learning modules."
         }
       },
       {
-        "path": "/users/{userId}/userModuleProgresses/{userModuleProgressId}",
+        "path": "/users/{userId}/userModuleProgresses/{moduleId}",
         "definition": {
           "entityName": "UserModuleProgress",
           "schema": {
             "$ref": "#/backend/entities/UserModuleProgress"
           },
-          "description": "Tracks the progress of a specific user on a particular learning module. Nested under the user's path to ensure authorization independence and path-based ownership. The 'userId' field within the document serves for data integrity.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique Firebase Authentication UID of the user who owns this progress record."
-            },
-            {
-              "name": "userModuleProgressId",
-              "description": "The unique identifier for a specific user module progress record (e.g., an auto-generated ID)."
-            }
-          ]
+          "description": "Tracks progress for a specific module and its chapters."
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to be secure, scalable, and easily debuggable, prioritizing Authorization Independence and efficient query patterns (QAPs). \n\n1.  **UserProfile (`/users/{userId}`)**: User profiles are stored in a top-level collection, `users`. Each document's ID (`{userId}`) directly corresponds to the Firebase Authentication UID of the owner. This establishes direct path-based ownership. \n    *   **Authorization Independence**: Authorization rules for `UserProfile` will directly check `request.auth.uid == userId`, eliminating the need for `get()` calls to verify ownership. The owner is explicit in the path. \n    *   **QAPs**: A user can only access their own profile. A 'list' operation on `/users` would typically be restricted or made very specific to prevent unauthorized data exposure, or client-side queries would target `/users/{request.auth.uid}` to retrieve only the authenticated user's profile. All documents within `/users/{userId}` (i.e., the single UserProfile document) share the same security posture (owner-only access).\n\n2.  **Module (`/modules/{moduleId}`)**: Learning modules are stored in a separate top-level collection, `modules`. These documents contain static metadata about each module. \n    *   **Authorization Independence**: Access to modules is independent of any specific user or other document. They are globally readable by all authenticated users. \n    *   **QAPs**: This collection has a homogeneous security posture (all documents are readable by any authenticated user). Therefore, `list` queries on `/modules` are inherently secure, as all returned documents are authorized for access by the requesting user. Rules would simply `allow read: if request.auth != null;`.\n\n3.  **UserModuleProgress (`/users/{userId}/userModuleProgresses/{userModuleProgressId}`)**: User progress on modules is stored as a subcollection under the respective user's profile. This tightly couples progress records to their owner. \n    *   **Authorization Independence (CRITICAL)**: By nesting `userModuleProgresses` directly under `/users/{userId}`, ownership is explicitly defined by the parent path. Security rules can directly evaluate `request.auth.uid == userId` from the path wildcard. This completely avoids `get()` calls to a parent `UserProfile` document for authorization, fulfilling the mandate for atomic operations and simplified rules. The `userId` field within the `UserModuleProgress` document itself, while technically redundant for authorization given the path, is maintained for data integrity and easier application-level queries that might not always have the full path context (e.g., if needing to query across all `userModuleProgresses` by `userId` from a collection group query, although the current structure promotes querying within a user's scope). \n    *   **QAPs**: Since `userModuleProgresses` are segregated by user, a `list` operation on `/users/{request.auth.uid}/userModuleProgresses` will only return progress documents belonging to the authenticated user. This ensures that rules are not used as filters and that a user cannot inadvertently query another user's progress records, maintaining strong data isolation and predictable security outcomes."
+    ]
   }
 }
