@@ -13,7 +13,10 @@ import {
   Gift,
   Activity,
   Mail,
-  User as UserIcon
+  User as UserIcon,
+  Crown,
+  Lock,
+  ExternalLink
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MODULES } from '@/lib/modules-data';
@@ -25,12 +28,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 
 export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
   const { completedModules = [], moduleProgressData = {}, loading: progressLoading } = useProgress();
   const router = useRouter();
   const [isExiting, setIsExiting] = useState(false);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -52,7 +64,7 @@ export default function DashboardPage() {
     }
   };
 
-  // Performance Optimization: Memoize progress calculations based on chapters
+  // Performance Optimization: Memoize progress calculations
   const { progressPercentage } = useMemo(() => {
     const totalChapters = MODULES.reduce((acc, m) => acc + (m.chapters?.length || 0), 0);
     const completedChaptersCount = Object.values(moduleProgressData).reduce(
@@ -63,7 +75,6 @@ export default function DashboardPage() {
     return { progressPercentage: percentage };
   }, [moduleProgressData]);
 
-  // Performance Optimization: Create a fast lookup map for images
   const imageMap = useMemo(() => {
     return PlaceHolderImages.reduce((acc, img) => {
       acc[img.id] = img.imageUrl;
@@ -71,13 +82,18 @@ export default function DashboardPage() {
     }, {} as Record<string, string>);
   }, []);
 
-  // Split modules into Main and Bonus
   const { mainModules, bonusModules } = useMemo(() => {
     return {
       mainModules: MODULES.slice(0, 2),
       bonusModules: MODULES.slice(2)
     };
   }, []);
+
+  // Identification of locked modules for basic plan
+  // Basic Plan: Only "+70 Dinâmicas" is free
+  const isModuleLocked = (moduleId: string) => {
+    return moduleId !== 'intro';
+  };
 
   if (authLoading || progressLoading || !user) {
     return (
@@ -118,21 +134,19 @@ export default function DashboardPage() {
         <div className="flex items-center gap-2">
           <Button 
             variant="ghost" 
-            size="icon" 
+            size="sm"
             onClick={() => scrollToSection('elite-modules')}
-            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" 
-            title="Módulos de Elite"
+            className="rounded-xl hover:bg-primary/10 hover:text-primary font-headline uppercase font-black italic text-[10px] px-3 h-9"
           >
-            <Zap className="w-5 h-5 group-hover:scale-110 transition-transform" />
+            Elite
           </Button>
           <Button 
             variant="ghost" 
-            size="icon" 
+            size="sm"
             onClick={() => scrollToSection('bonus-content')}
-            className="w-10 h-10 rounded-xl hover:bg-primary/10 hover:text-primary group" 
-            title="Conteúdos Bônus"
+            className="rounded-xl hover:bg-primary/10 hover:text-primary font-headline uppercase font-black italic text-[10px] px-3 h-9"
           >
-            <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
+            Bônus
           </Button>
         </div>
 
@@ -221,6 +235,8 @@ export default function DashboardPage() {
                     imageUrl={imageMap[module.imageId] || "https://placehold.co/600x400/262323/white?text=Module"}
                     isCompleted={completedModules.includes(module.id)}
                     priority={index < 2}
+                    isLocked={isModuleLocked(module.id)}
+                    onLockedClick={() => setShowPremiumModal(true)}
                   />
                 </div>
               ))}
@@ -229,9 +245,15 @@ export default function DashboardPage() {
 
           {/* Bonus Section */}
           <div className="mt-20 pt-12 border-t border-white/5 scroll-mt-32" id="bonus-content">
-            <div className="flex items-center gap-3 mb-8">
-              <Gift className="text-primary w-6 h-6" />
-              <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Conteúdos Bônus</h3>
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-3">
+                <Gift className="text-primary w-6 h-6" />
+                <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Conteúdos Bônus</h3>
+              </div>
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
+                <Crown className="w-3 h-3 text-primary" />
+                <span className="text-[8px] font-black uppercase text-primary tracking-widest italic">Acesso Restrito</span>
+              </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {bonusModules.map((module, index) => (
@@ -242,6 +264,8 @@ export default function DashboardPage() {
                     description={module.description}
                     imageUrl={imageMap[module.imageId] || "https://placehold.co/600x400/262323/white?text=Module"}
                     isCompleted={completedModules.includes(module.id)}
+                    isLocked={isModuleLocked(module.id)}
+                    onLockedClick={() => setShowPremiumModal(true)}
                   />
                 </div>
               ))}
@@ -253,6 +277,49 @@ export default function DashboardPage() {
           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">ConnectNexus &copy; 2024 • Tecnologia & Performance Esportiva</p>
         </footer>
       </main>
+
+      {/* Premium Lock Modal */}
+      <Dialog open={showPremiumModal} onOpenChange={setShowPremiumModal}>
+        <DialogContent className="glass-morphism border-white/10 rounded-[40px] p-0 max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-500">
+          <div className="relative h-48 bg-black flex items-center justify-center overflow-hidden">
+             <div className="absolute inset-0 bg-primary/20 blur-3xl" />
+             <div className="relative z-10 flex flex-col items-center gap-4">
+                <div className="w-20 h-20 rounded-3xl bg-primary flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)]">
+                   <Lock className="w-10 h-10 text-white" />
+                </div>
+                <div className="flex items-center gap-2 px-4 py-1.5 bg-black/60 rounded-full border border-white/10 backdrop-blur-md">
+                   <Crown className="w-3 h-3 text-primary" />
+                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white italic">Protocolo Premium</span>
+                </div>
+             </div>
+          </div>
+          
+          <div className="p-8 text-center space-y-6">
+            <DialogHeader className="space-y-4">
+              <DialogTitle className="text-4xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">Módulo Exclusivo</DialogTitle>
+              <DialogDescription className="text-muted-foreground text-sm font-medium">
+                Módulo exclusivo para o plano premium, caso queira adquirir, entre no site oficial da plataforma.
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="pt-4 flex flex-col gap-3">
+              <Button 
+                onClick={() => window.open('https://connectnexus.com.br', '_blank')}
+                className="w-full bg-primary hover:bg-primary/90 h-16 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_30px_rgba(225,29,46,0.4)] transition-all hover:scale-[1.02] active:scale-95 text-white flex items-center justify-center gap-3"
+              >
+                Quero ser Premium <ExternalLink className="w-5 h-5" />
+              </Button>
+              <Button 
+                variant="ghost" 
+                onClick={() => setShowPremiumModal(false)}
+                className="text-muted-foreground uppercase tracking-[0.3em] text-[10px] font-black italic hover:text-white"
+              >
+                Talvez mais tarde
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
