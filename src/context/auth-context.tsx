@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { createContext, useContext } from 'react';
@@ -22,8 +21,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = async () => {
     try {
       await signOut(auth);
-      // Redireciona para a raiz, que por sua vez levará ao cadastro inicial
-      router.push('/');
+      // Redirect to login page after sign out
+      router.push('/login');
     } catch (error) {
       console.error("Erro ao sair:", error);
     }
@@ -39,16 +38,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    const { user, isUserLoading } = useUser();
-    const auth = useFirebaseAuth();
-    const router = useRouter();
-    
-    const logout = async () => {
-      await signOut(auth);
-      router.push('/');
+    // If used outside of AuthProvider, we still want it to be robust
+    // but now that it's in layout.tsx, this should rarely be hit.
+    return { 
+      user: null, 
+      loading: true, 
+      logout: async () => {} 
     };
-
-    return { user, loading: isUserLoading, logout };
   }
   return context;
 }
