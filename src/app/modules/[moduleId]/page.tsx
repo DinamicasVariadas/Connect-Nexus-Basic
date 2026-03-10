@@ -17,7 +17,10 @@ import {
   Download,
   LogOut,
   User as UserIcon,
-  Mail
+  Mail,
+  Lock,
+  Crown,
+  ExternalLink
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useEffect, useMemo, useState } from 'react';
@@ -32,6 +35,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams() as { moduleId: string };
@@ -48,9 +58,20 @@ export default function ModuleDetailPage() {
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
   
   const module = useMemo(() => MODULES.find(m => m.id === moduleId), [moduleId]);
   
+  // Basic Plan check: Only 'intro' is free
+  const isModuleLocked = (id: string) => id !== 'intro';
+
+  // Security Check: Redirect if accessing locked module directly via URL
+  useEffect(() => {
+    if (moduleId && isModuleLocked(moduleId)) {
+      router.replace('/dashboard');
+    }
+  }, [moduleId, router]);
+
   // Initialize testimonials from module data or fallback to empty
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
 
@@ -117,7 +138,16 @@ export default function ModuleDetailPage() {
     router.push('/login');
   };
 
-  if (!module) return null;
+  const handleOtherModuleClick = (targetId: string) => {
+    if (isModuleLocked(targetId)) {
+      setShowPremiumModal(true);
+    } else {
+      router.push(`/modules/${targetId}`);
+    }
+  };
+
+  // If locked, we don't render content as the useEffect will redirect
+  if (!module || isModuleLocked(moduleId)) return null;
 
   if (authLoading || progressLoading) {
     return (
@@ -414,8 +444,15 @@ export default function ModuleDetailPage() {
                 </p>
                 <div className="flex flex-col gap-1">
                   {MODULES.filter(m => m.id !== moduleId).slice(0, 3).map(other => (
-                    <Button key={other.id} variant="ghost" onClick={() => router.push(`/modules/${other.id}`)} className="justify-start h-8 px-3 rounded-lg text-[9px] font-bold uppercase text-white/40 hover:text-white hover:bg-white/5">
-                      {other.name}
+                    <Button 
+                      key={other.id} 
+                      variant="ghost" 
+                      onClick={() => handleOtherModuleClick(other.id)} 
+                      className="justify-start h-8 px-3 rounded-lg text-[9px] font-bold uppercase text-white/40 hover:text-white hover:bg-white/5"
+                    >
+                      <span className="flex items-center gap-2">
+                        {other.name} {isModuleLocked(other.id) && <Lock className="w-2.5 h-2.5" />}
+                      </span>
                     </Button>
                   ))}
                 </div>
@@ -423,6 +460,49 @@ export default function ModuleDetailPage() {
            </div>
         </div>
       </main>
+
+      {/* Premium Lock Modal */}
+      <Dialog open={showPremiumModal} onOpenChange={setShowPremiumModal}>
+        <DialogContent className="glass-morphism border-white/10 rounded-[40px] p-0 max-w-lg w-[92vw] overflow-hidden animate-in fade-in zoom-in-95 duration-500">
+          <div className="relative h-40 md:h-48 bg-black flex items-center justify-center overflow-hidden">
+             <div className="absolute inset-0 bg-primary/20 blur-3xl" />
+             <div className="relative z-10 flex flex-col items-center gap-4">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-primary flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)]">
+                   <Lock className="w-8 h-8 md:w-10 md:h-10 text-white" />
+                </div>
+                <div className="flex items-center gap-2 px-4 py-1.5 bg-black/60 rounded-full border border-white/10 backdrop-blur-md">
+                   <Crown className="w-3 h-3 text-primary" />
+                   <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] text-white italic">Protocolo Premium</span>
+                </div>
+             </div>
+          </div>
+          
+          <div className="p-6 md:p-8 text-center space-y-6">
+            <div className="space-y-4">
+              <h2 className="text-3xl md:text-4xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">Módulo Exclusivo</h2>
+              <p className="text-muted-foreground text-xs md:text-sm font-medium">
+                Módulo exclusivo para o plano premium, caso queira adquirir, entre no site oficial da plataforma.
+              </p>
+            </div>
+            
+            <div className="pt-2 flex flex-col gap-3">
+              <Button 
+                onClick={() => window.open('https://connectnexus.com.br', '_blank')}
+                className="w-full bg-primary hover:bg-primary/90 h-14 md:h-16 rounded-2xl font-headline uppercase font-black italic text-base md:text-lg shadow-[0_10px_30px_rgba(225,29,46,0.4)] transition-all hover:scale-[1.02] active:scale-95 text-white flex items-center justify-center gap-3"
+              >
+                Quero ser Premium <ExternalLink className="w-5 h-5" />
+              </Button>
+              <Button 
+                variant="ghost" 
+                onClick={() => setShowPremiumModal(false)}
+                className="text-muted-foreground uppercase tracking-[0.3em] text-[10px] font-black italic hover:text-white"
+              >
+                Talvez mais tarde
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <footer className="py-8 px-8 border-t border-white/5 bg-black/40 text-center">
          <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">ConnectNexus &copy; 2024</p>
