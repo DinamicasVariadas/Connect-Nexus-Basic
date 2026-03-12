@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams, useRouter } from 'next/navigation';
@@ -41,6 +42,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+// Esta função é necessária para o output: 'export' do Next.js
+// Ela define quais caminhos devem ser gerados estaticamente durante o build
+export async function generateStaticParams() {
+  return MODULES.map((module) => ({
+    moduleId: module.id,
+  }));
+}
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams() as { moduleId: string };
