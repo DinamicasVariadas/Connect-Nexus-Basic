@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams, useRouter } from 'next/navigation';
@@ -487,7 +486,7 @@ export default function ModuleDetailPage() {
             
             <div className="pt-2 flex flex-col gap-3">
               <Button 
-                onClick={() => window.open('https://connectnexus.com.br', '_blank')}
+                onClick={() => window.open('https://ofertaconnectnexuspremium.netlify.app/', '_blank')}
                 className="w-full bg-primary hover:bg-primary/90 h-14 md:h-16 rounded-2xl font-headline uppercase font-black italic text-base md:text-lg shadow-[0_10px_30px_rgba(225,29,46,0.4)] transition-all hover:scale-[1.02] active:scale-95 text-white flex items-center justify-center gap-3"
               >
                 Quero ser Premium <ExternalLink className="w-5 h-5" />
