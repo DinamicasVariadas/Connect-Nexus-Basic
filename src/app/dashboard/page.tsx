@@ -294,12 +294,14 @@ export default function DashboardPage() {
           </div>
           
           <div className="p-6 md:p-8 text-center space-y-6">
-            <div className="space-y-4">
-              <h2 className="text-3xl md:text-4xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">Módulo Exclusivo</h2>
-              <p className="text-muted-foreground text-xs md:text-sm font-medium">
+            <DialogHeader className="space-y-4">
+              <DialogTitle className="text-3xl md:text-4xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">
+                Módulo Exclusivo
+              </DialogTitle>
+              <DialogDescription className="text-muted-foreground text-xs md:text-sm font-medium">
                 Módulo exclusivo para o plano premium, caso queira adquirir, entre no site oficial da plataforma.
-              </p>
-            </div>
+              </DialogDescription>
+            </DialogHeader>
             
             <div className="pt-2 flex flex-col gap-3">
               <Button 
