@@ -72,9 +72,12 @@ export default function RegisterPage() {
 
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-10 text-center animate-in slide-in-from-top-4 duration-700">
-          <h1 className="text-5xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
-            Connect<span className="text-primary">Nexus</span>
-          </h1>
+          <div className="flex items-center justify-center gap-3">
+            <h1 className="text-5xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
+              Connect<span className="text-primary">Nexus</span>
+            </h1>
+            <span className="bg-primary/20 text-primary text-[10px] font-black px-2 py-0.5 rounded-sm italic uppercase tracking-[0.2em] border border-primary/30 mt-1">Basic</span>
+          </div>
           <p className="text-muted-foreground uppercase tracking-widest text-[10px] font-bold mt-3">Novo Recrutamento</p>
         </div>
         

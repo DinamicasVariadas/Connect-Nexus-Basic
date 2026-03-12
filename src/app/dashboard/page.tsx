@@ -34,7 +34,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from "@/components/ui/dialog";
 
 export default function DashboardPage() {
@@ -125,10 +124,11 @@ export default function DashboardPage() {
       )}
 
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 glass-morphism rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-4 animate-in slide-in-from-top-4 duration-700">
-        <div className="flex items-center mr-2">
+        <div className="flex items-center gap-2 mr-2">
           <h1 className="text-xl font-black font-headline italic uppercase tracking-tighter text-white">
             Connect<span className="text-primary">Nexus</span>
           </h1>
+          <span className="bg-primary/10 text-primary text-[8px] font-black px-1.5 py-0.5 rounded-sm italic uppercase tracking-widest border border-primary/20">Basic</span>
         </div>
         
         <div className="flex items-center gap-2">
@@ -280,32 +280,32 @@ export default function DashboardPage() {
 
       {/* Premium Lock Modal */}
       <Dialog open={showPremiumModal} onOpenChange={setShowPremiumModal}>
-        <DialogContent className="glass-morphism border-white/10 rounded-[40px] p-0 max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-500">
-          <div className="relative h-48 bg-black flex items-center justify-center overflow-hidden">
+        <DialogContent className="glass-morphism border-white/10 rounded-[40px] p-0 max-w-lg w-[92vw] overflow-hidden animate-in fade-in zoom-in-95 duration-500">
+          <div className="relative h-40 md:h-48 bg-black flex items-center justify-center overflow-hidden">
              <div className="absolute inset-0 bg-primary/20 blur-3xl" />
              <div className="relative z-10 flex flex-col items-center gap-4">
-                <div className="w-20 h-20 rounded-3xl bg-primary flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)]">
-                   <Lock className="w-10 h-10 text-white" />
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-primary flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.6)]">
+                   <Lock className="w-8 h-8 md:w-10 md:h-10 text-white" />
                 </div>
                 <div className="flex items-center gap-2 px-4 py-1.5 bg-black/60 rounded-full border border-white/10 backdrop-blur-md">
                    <Crown className="w-3 h-3 text-primary" />
-                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white italic">Protocolo Premium</span>
+                   <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] text-white italic">Protocolo Premium</span>
                 </div>
              </div>
           </div>
           
-          <div className="p-8 text-center space-y-6">
-            <DialogHeader className="space-y-4">
-              <DialogTitle className="text-4xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">Módulo Exclusivo</DialogTitle>
-              <DialogDescription className="text-muted-foreground text-sm font-medium">
+          <div className="p-6 md:p-8 text-center space-y-6">
+            <div className="space-y-4">
+              <h2 className="text-3xl md:text-4xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">Módulo Exclusivo</h2>
+              <p className="text-muted-foreground text-xs md:text-sm font-medium">
                 Módulo exclusivo para o plano premium, caso queira adquirir, entre no site oficial da plataforma.
-              </DialogDescription>
-            </DialogHeader>
+              </p>
+            </div>
             
-            <div className="pt-4 flex flex-col gap-3">
+            <div className="pt-2 flex flex-col gap-3">
               <Button 
                 onClick={() => window.open('https://connectnexus.com.br', '_blank')}
-                className="w-full bg-primary hover:bg-primary/90 h-16 rounded-2xl font-headline uppercase font-black italic text-lg shadow-[0_10px_30px_rgba(225,29,46,0.4)] transition-all hover:scale-[1.02] active:scale-95 text-white flex items-center justify-center gap-3"
+                className="w-full bg-primary hover:bg-primary/90 h-14 md:h-16 rounded-2xl font-headline uppercase font-black italic text-base md:text-lg shadow-[0_10px_30px_rgba(225,29,46,0.4)] transition-all hover:scale-[1.02] active:scale-95 text-white flex items-center justify-center gap-3"
               >
                 Quero ser Premium <ExternalLink className="w-5 h-5" />
               </Button>

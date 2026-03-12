@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -48,9 +49,12 @@ export default function RecoveryPage() {
            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl border border-primary/20 mb-6 shadow-[0_0_20px_rgba(225,29,46,0.2)]">
               <Activity className="w-8 h-8 text-primary" />
            </div>
-          <h1 className="text-5xl font-black text-white font-headline tracking-tighter italic uppercase leading-none">
-            Connect<span className="text-primary">Nexus</span>
-          </h1>
+          <div className="flex items-center justify-center gap-3">
+            <h1 className="text-5xl font-black text-white font-headline tracking-tighter italic uppercase leading-none">
+              Connect<span className="text-primary">Nexus</span>
+            </h1>
+            <span className="bg-primary/20 text-primary text-[10px] font-black px-2 py-0.5 rounded-sm italic uppercase tracking-[0.2em] border border-primary/30">Basic</span>
+          </div>
           <p className="text-muted-foreground uppercase tracking-[0.4em] text-[10px] font-bold mt-3">Recuperação de Protocolo</p>
         </div>
 

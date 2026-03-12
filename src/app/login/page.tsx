@@ -62,9 +62,12 @@ export default function LoginPage() {
       
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-12 text-center animate-in slide-in-from-top-8 duration-1000">
-          <h1 className="text-6xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
-            Connect<span className="text-primary">Nexus</span>
-          </h1>
+          <div className="flex items-center justify-center gap-3">
+            <h1 className="text-6xl font-black text-white font-headline italic uppercase tracking-tighter leading-none">
+              Connect<span className="text-primary">Nexus</span>
+            </h1>
+            <span className="bg-primary/20 text-primary text-[10px] font-black px-2 py-0.5 rounded-sm italic uppercase tracking-[0.2em] border border-primary/30 mt-2">Basic</span>
+          </div>
           <p className="text-muted-foreground font-bold uppercase tracking-[0.4em] text-[10px] mt-3">Elite Training Platform</p>
         </div>
         
