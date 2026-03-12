@@ -11,7 +11,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Activity } from 'lucide-react';
+import { Activity, Github } from 'lucide-react';
+import { initiateGitHubSignIn } from '@/firebase/non-blocking-login';
+import { Separator } from '@/components/ui/separator';
 
 export default function RegisterPage() {
   const [email, setEmail] = useState('');
@@ -49,9 +51,14 @@ export default function RegisterPage() {
     }
   };
 
+  const handleGitHubLogin = () => {
+    if (auth) {
+      initiateGitHubSignIn(auth);
+    }
+  };
+
   return (
     <div className="relative min-h-screen bg-background flex flex-col items-center justify-center p-6 overflow-hidden">
-      {/* Tela de Boas-vindas (Overlay) */}
       {isWelcome && (
         <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500">
           <div className="flex flex-col items-center gap-6 text-center px-6">
@@ -66,7 +73,6 @@ export default function RegisterPage() {
         </div>
       )}
 
-      {/* Luz ambiente sutil */}
       <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
@@ -86,7 +92,7 @@ export default function RegisterPage() {
             <CardTitle className="text-2xl font-black italic uppercase text-white">Crie sua conta</CardTitle>
             <CardDescription className="font-medium text-muted-foreground/80">Inicie sua jornada para a performance pro.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
             <form onSubmit={handleRegister} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email" className="uppercase text-[10px] font-bold tracking-widest text-muted-foreground">E-mail de Cadastro</Label>
@@ -128,6 +134,24 @@ export default function RegisterPage() {
                 {loading ? "Sincronizando..." : "Registrar Agora"}
               </Button>
             </form>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <Separator className="w-full bg-white/10" />
+              </div>
+              <div className="relative flex justify-center text-[8px] uppercase font-black italic tracking-widest">
+                <span className="bg-card px-3 text-muted-foreground/60">Ou junte-se via GitHub</span>
+              </div>
+            </div>
+
+            <Button 
+              type="button" 
+              variant="outline" 
+              onClick={handleGitHubLogin}
+              className="w-full h-12 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 text-white font-black uppercase italic tracking-widest flex items-center justify-center gap-3"
+            >
+              <Github className="w-5 h-5" /> Registrar com GitHub
+            </Button>
           </CardContent>
           <CardFooter className="flex flex-col gap-4 text-xs text-center border-t border-white/5 mt-4 pt-6">
             <div className="text-muted-foreground font-medium">

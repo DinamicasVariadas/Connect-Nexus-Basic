@@ -11,7 +11,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { ShieldCheck, Activity } from 'lucide-react';
+import { ShieldCheck, Activity, Github } from 'lucide-react';
+import { initiateGitHubSignIn } from '@/firebase/non-blocking-login';
+import { Separator } from '@/components/ui/separator';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -40,9 +42,14 @@ export default function LoginPage() {
     }
   };
 
+  const handleGitHubLogin = () => {
+    if (auth) {
+      initiateGitHubSignIn(auth);
+    }
+  };
+
   return (
     <div className="relative min-h-screen bg-background flex flex-col items-center justify-center p-6 overflow-hidden">
-      {/* Tela de Bem-vindo de Volta (Overlay) */}
       {isWelcomeBack && (
         <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500">
           <div className="flex flex-col items-center gap-6 text-center px-6">
@@ -57,7 +64,6 @@ export default function LoginPage() {
         </div>
       )}
 
-      {/* Luz ambiente sutil no topo */}
       <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       
       <div className="relative z-10 w-full max-w-md">
@@ -76,7 +82,7 @@ export default function LoginPage() {
             <CardTitle className="text-2xl font-black italic uppercase tracking-tight text-white">Login de Atleta</CardTitle>
             <CardDescription className="font-medium text-muted-foreground/80">Acesse seus protocolos e métricas de desempenho.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
             <form onSubmit={handleLogin} className="space-y-5">
               <div className="space-y-2">
                 <Label htmlFor="email" className="uppercase text-[10px] font-bold tracking-widest text-muted-foreground">E-mail de Performance</Label>
@@ -109,6 +115,24 @@ export default function LoginPage() {
                 {loading ? "Sincronizando..." : "Acessar Sistema"}
               </Button>
             </form>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <Separator className="w-full bg-white/10" />
+              </div>
+              <div className="relative flex justify-center text-[8px] uppercase font-black italic tracking-widest">
+                <span className="bg-card px-3 text-muted-foreground/60">Ou conecte-se via GitHub</span>
+              </div>
+            </div>
+
+            <Button 
+              type="button" 
+              variant="outline" 
+              onClick={handleGitHubLogin}
+              className="w-full h-12 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 text-white font-black uppercase italic tracking-widest flex items-center justify-center gap-3"
+            >
+              <Github className="w-5 h-5" /> Entrar com GitHub
+            </Button>
           </CardContent>
           <CardFooter className="flex flex-col gap-4 text-xs text-center border-t border-white/5 mt-4 pt-6">
             <div className="text-muted-foreground font-bold uppercase tracking-widest flex items-center gap-2 justify-center">
