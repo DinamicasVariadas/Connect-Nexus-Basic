@@ -276,8 +276,8 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* New Optimized Support Section */}
-          <div id="support-section" className="mt-24 animate-in fade-in duration-1000 scroll-mt-32">
+          {/* Optimized and Resized Support Section */}
+          <div id="support-section" className="mt-16 animate-in fade-in duration-1000 scroll-mt-32">
             <div className="flex items-center gap-2 mb-6">
               <div className="w-6 h-6 rounded-full border border-primary flex items-center justify-center">
                 <HelpCircle className="w-3.5 h-3.5 text-primary" />
@@ -285,35 +285,35 @@ export default function DashboardPage() {
               <h3 className="text-xl font-black font-headline italic uppercase tracking-tighter text-white">Suporte ao Atleta</h3>
             </div>
 
-            <div className="relative overflow-hidden bg-card/40 border border-white/5 rounded-[40px] p-8 md:p-14 shadow-2xl group">
+            <div className="relative overflow-hidden bg-card/40 border border-white/5 rounded-[40px] p-6 md:p-10 shadow-2xl group">
               <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[100px] -z-10 group-hover:bg-primary/10 transition-colors duration-700" />
               
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-10 md:gap-16">
+              <div className="flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-12">
                 <div className="relative shrink-0">
-                  <div className="w-20 h-20 md:w-24 md:h-24 bg-primary/10 rounded-[28px] border border-primary/20 flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.15)] group-hover:border-primary/40 transition-all duration-500">
-                    <Mail className="w-10 h-10 md:w-12 md:h-12 text-primary" />
+                  <div className="w-16 h-16 md:w-20 md:h-20 bg-primary/10 rounded-[28px] border border-primary/20 flex items-center justify-center shadow-[0_0_40px_rgba(225,29,46,0.15)] group-hover:border-primary/40 transition-all duration-500">
+                    <Mail className="w-8 h-8 md:w-10 md:h-10 text-primary" />
                   </div>
                 </div>
 
-                <div className="space-y-8 flex-grow">
-                  <div className="space-y-3">
-                    <h4 className="text-3xl md:text-5xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">
+                <div className="space-y-6 flex-grow">
+                  <div className="space-y-2">
+                    <h4 className="text-2xl md:text-4xl font-black font-headline italic uppercase tracking-tighter text-white leading-none">
                       Dúvidas ou Dificuldades?
                     </h4>
-                    <p className="text-muted-foreground text-sm md:text-base font-medium italic max-w-xl">
+                    <p className="text-muted-foreground text-xs md:text-sm font-medium italic max-w-xl">
                       Nossa equipe técnica <span className="text-white">ConnectNexus PREMIUM</span> está pronta para ajudar você a manter sua performance máxima.
                     </p>
                   </div>
 
                   <a 
                     href="mailto:dinamicasvariadas@gmail.com"
-                    className="group/mail-box flex flex-col gap-1.5 p-5 md:p-8 bg-black/60 border border-white/10 rounded-2xl hover:border-primary/50 transition-all w-full md:max-w-md shadow-inner"
+                    className="group/mail-box flex flex-col gap-1.5 p-4 md:p-6 bg-black/60 border border-white/10 rounded-2xl hover:border-primary/50 transition-all w-full md:max-w-md shadow-inner"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest italic">E-mail de Performance</span>
                       <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover/mail-box:text-primary transition-colors" />
                     </div>
-                    <span className="text-xl md:text-2xl font-black font-headline italic uppercase tracking-tighter text-white group-hover/mail-box:text-primary transition-colors truncate">
+                    <span className="text-lg md:text-xl font-black font-headline italic uppercase tracking-tighter text-white group-hover/mail-box:text-primary transition-colors truncate">
                       dinamicasvariadas@gmail.com
                     </span>
                   </a>
