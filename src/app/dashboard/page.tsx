@@ -132,14 +132,14 @@ export default function DashboardPage() {
           <span className="bg-primary/10 text-primary text-[8px] font-black px-1.5 py-0.5 rounded-sm italic uppercase tracking-widest border border-primary/20">Basic</span>
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <Button 
             variant="ghost" 
             size="sm"
             onClick={() => scrollToSection('elite-modules')}
             className="rounded-xl hover:bg-primary/10 hover:text-primary font-headline uppercase font-black italic text-[10px] px-3 h-9"
           >
-            Elite
+            ELITE
           </Button>
           <Button 
             variant="ghost" 
@@ -147,7 +147,15 @@ export default function DashboardPage() {
             onClick={() => scrollToSection('bonus-content')}
             className="rounded-xl hover:bg-primary/10 hover:text-primary font-headline uppercase font-black italic text-[10px] px-3 h-9"
           >
-            Bônus
+            BÔNUS
+          </Button>
+          <Button 
+            variant="ghost" 
+            size="sm"
+            onClick={() => scrollToSection('support-section')}
+            className="rounded-xl hover:bg-primary/10 hover:text-primary font-headline uppercase font-black italic text-[10px] px-3 h-9"
+          >
+            SUPORTE
           </Button>
         </div>
 
@@ -274,7 +282,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Support Section */}
-          <div className="mt-24 p-8 glass-morphism rounded-3xl border border-white/5 animate-in fade-in duration-1000">
+          <div id="support-section" className="mt-24 p-8 glass-morphism rounded-3xl border border-white/5 animate-in fade-in duration-1000 scroll-mt-32">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-4 text-center md:text-left">
                 <div className="flex items-center justify-center md:justify-start gap-3">
