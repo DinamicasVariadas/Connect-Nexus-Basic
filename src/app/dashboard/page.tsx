@@ -15,7 +15,8 @@ import {
   User as UserIcon,
   Crown,
   Lock,
-  ExternalLink
+  ExternalLink,
+  HelpCircle
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MODULES } from '@/lib/modules-data';
@@ -34,6 +35,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Separator } from '@/components/ui/separator';
 
 export default function DashboardPage() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -268,6 +270,35 @@ export default function DashboardPage() {
                   />
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Support Section */}
+          <div className="mt-24 p-8 glass-morphism rounded-3xl border border-white/5 animate-in fade-in duration-1000">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="space-y-4 text-center md:text-left">
+                <div className="flex items-center justify-center md:justify-start gap-3">
+                  <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20">
+                    <HelpCircle className="w-5 h-5 text-primary" />
+                  </div>
+                  <h3 className="text-2xl font-black font-headline italic uppercase tracking-tighter text-white">Central de Suporte</h3>
+                </div>
+                <p className="text-muted-foreground text-sm font-medium max-w-md">
+                  Dúvidas sobre os módulos ou dificuldades com sua conta? Nossa equipe tática está pronta para ajudar você a manter sua performance.
+                </p>
+              </div>
+              <div className="w-full md:w-auto flex flex-col items-center md:items-end gap-3">
+                <div className="flex items-center gap-2 text-primary">
+                  <Mail className="w-4 h-4" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] italic">Contato Direto</span>
+                </div>
+                <a 
+                  href="mailto:dinamicasvariadas@gmail.com" 
+                  className="text-2xl md:text-3xl font-black font-headline italic uppercase tracking-tighter text-white hover:text-primary transition-colors"
+                >
+                  dinamicasvariadas@gmail.com
+                </a>
+              </div>
             </div>
           </div>
         </div>
